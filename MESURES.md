@@ -49,3 +49,10 @@ Mesuré par `src/piece/main.cpp`, simulateur NKXR, DirectX 11, Release, Windows,
 | travail de l'image (ms) | 32,157 | 26,175 | 49,842 | 2,285 |
 
 La médiane de l'intervalle correspond à environ 30 images par seconde. **La pièce utilisée mesure 6,00 x 4,00 x 2,80 m : ce sont des valeurs de substitution, pas les dimensions de la cantine.** Une seule exécution a été retenue. La mesure de Patrick reste à faire sur sa machine.
+
+## Tableau des membres (format du jalon 1)
+
+| Membre | Machine | Méthode | Date | Temps d'image moyen |
+|--------|---------|---------|------|---------------------|
+| Aristide | Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz, Intel HD Graphics 630, Microsoft Windows 10 Professionnel | simulateur NKXR, DirectX 11, Release, 780 images après 120 d'échauffement, une exécution ; temps de travail de l'image | 06/12/2026 | 26,175 ms (intervalle entre images : 27,302 ms) |
+| Patrick | non mesuré | non mesuré | non mesuré | non mesuré |
