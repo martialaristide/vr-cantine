@@ -11,11 +11,11 @@
 
 ## Décision 2 : ce qu'on appelle un croisement (6 décembre 2026)
 
-Proposition d'Aristide, à valider avec Patrick.
+Proposition d'Aristide, validée par Patrick le 7 décembre 2026.
 
 - **Problème :** décider quand le circuit des aliments propres et celui de la vaisselle sale sont considérés comme se croisant.
 - **Option A :** seulement le croisement franc, où deux segments se traversent en un point intérieur à chacun.
 - **Option B :** tout point commun entre un segment d'un circuit et un segment de l'autre. Cela couvre le croisement franc, l'extrémité qui touche l'autre segment, les tronçons alignés qui se superposent et le poste commun.
-- **Choix proposé :** option B, avec un type enregistré pour chaque cas : franc, contact, superposition, poste commun.
+- **Choix :** option B, avec un type enregistré pour chaque cas : franc, contact, superposition, poste commun.
 - **Raison :** en hygiène, un endroit où le propre et le sale se rejoignent pose problème même sans traversée. Le calcul se fait avec des produits vectoriels sur des coordonnées entières en centimètres : le résultat est exact, sans tolérance à régler.
 - **Conséquence :** l'interface pourra distinguer les types. Les coordonnées devront venir de vraies cotes mesurées.
