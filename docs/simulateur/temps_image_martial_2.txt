@@ -1,0 +1,6 @@
+VR-20 temps d'image (simulateur NKXR)
+systeme: NKXR Simulator
+images mesurees: 780 (apres 120 images d'echauffement)
+piece (m): 6.00 x 4.00 x 2.80 (substitution, pas des mesures)
+intervalle entre deux images (ms): mediane 33.391 moyenne 37.709 max 454.404 min 1.757
+travail de l'image (ms): mediane 33.065 moyenne 36.427 max 116.056 min 1.569

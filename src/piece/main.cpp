@@ -140,6 +140,17 @@ namespace {
 		// mur à gauche (x négatif)
 		SubmitBox(r3d, meshes, { -hl - t * 0.5f, hh, 0.f }, { t, room.height, room.width },
 				  { 0.85f, 0.62f, 0.62f });
+		// plafond : dessous à y = height
+		SubmitBox(r3d, meshes, { 0.f, room.height + t * 0.5f, 0.f }, { room.length + 2.f * t, t, room.width + 2.f * t },
+				  { 0.90f, 0.90f, 0.88f });
+		// mètre virtuel : 1,00 m en dix segments de 10 cm (rouge / blanc), pour juger
+		// l'échelle à l'oeil. Un au sol, un debout contre le mur du fond.
+		for (int i = 0; i < 10; ++i) {
+			const float32 d = 0.05f + 0.10f * float32(i);
+			const NkVec3f tintM = (i % 2 == 0) ? NkVec3f{ 0.90f, 0.10f, 0.10f } : NkVec3f{ 0.95f, 0.95f, 0.95f };
+			SubmitBox(r3d, meshes, { -0.50f + d, 0.02f, -hw + 0.60f }, { 0.10f, 0.02f, 0.05f }, tintM);
+			SubmitBox(r3d, meshes, { 0.f, d, -hw + 0.03f }, { 0.05f, 0.10f, 0.05f }, tintM);
+		}
 	}
 
 	// Caméra NKRenderer depuis une vue XR (pose + FOV, symétrique ou non).

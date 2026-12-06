@@ -56,3 +56,18 @@ La médiane de l'intervalle correspond à environ 30 images par seconde. **La pi
 |--------|---------|---------|------|---------------------|
 | Aristide | Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz, Intel HD Graphics 630, Microsoft Windows 10 Professionnel | simulateur NKXR, DirectX 11, Release, 780 images après 120 d'échauffement, une exécution ; temps de travail de l'image | 06/12/2026 | 26,175 ms (intervalle entre images : 27,302 ms) |
 | Patrick | non mesuré | non mesuré | non mesuré | non mesuré |
+
+## Deuxième exécution : scène avec plafond et mètre virtuel (6 décembre 2026)
+
+Même machine, même méthode, mais avec la version actuelle du programme (plafond et mètre virtuel ajoutés). Résultat brut dans `docs/simulateur/temps_image_martial_2.txt` (780 images après 120 d'échauffement).
+
+| grandeur | médiane | moyenne | max | min |
+|---|---|---|---|---|
+| intervalle entre deux images (ms) | 33,391 | 37,709 | 454,404 | 1,757 |
+| travail de l'image (ms) | 33,065 | 36,427 | 116,056 | 1,569 |
+
+Les deux exécutions diffèrent surtout par la moyenne (le travail passe de 26,175 à 36,427 ms) et les valeurs maximales, alors que les médianes restent proches (environ 33 ms). Nous ne savons pas encore pourquoi : c'est une observation, pas une explication. Nous n'avons que deux exécutions, donc aucune conclusion sur la variabilité.
+
+| Membre | Machine | Méthode | Date | Temps d'image moyen |
+|--------|---------|---------|------|---------------------|
+| Aristide (2e exécution, scène avec plafond et mètre) | même machine que ci-dessus | même méthode, version actuelle du programme | 06/12/2026 | 36,427 ms (intervalle entre images : 37,709 ms) |

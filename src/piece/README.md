@@ -2,7 +2,7 @@
 
 `main.cpp` est la démo NKXRDemo du kit Nkentseu (NKXR, Rihen Universe), modifiée pour ce projet. La boucle XR, la stéréo simulée (deux yeux, souris = tête) et les crochets de capture sont ceux de la démo. Ce qui change :
 
-- la scène est une pièce vide rectangulaire (sol et quatre murs, sans plafond), en mètres, avec `y = 0` au sol ;
+- la scène est une pièce vide rectangulaire (sol, quatre murs et plafond, plus un mètre virtuel de 1,00 m), en mètres, avec `y = 0` au sol ;
 - les dimensions se règlent en centimètres avec `VR20_LONGUEUR_CM`, `VR20_LARGEUR_CM` et `VR20_HAUTEUR_CM` ;
 - sans ces trois variables, le programme utilise 600 x 400 x 280 cm. **Ce sont des valeurs de substitution, pas des mesures de la cantine.** Le programme l'écrit dans la fenêtre et dans son journal ;
 - le temps d'image est mesuré et écrit dans `temps_image.txt` à la fermeture ;
