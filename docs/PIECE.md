@@ -1,4 +1,4 @@
-# La pièce réelle : la cantine de l'ENSPY
+# La pièce : la cantine de l'ENSPY
 
 **État au 6 décembre 2026 : aucune cote n'est encore mesurée.** Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
 
@@ -29,7 +29,9 @@ D'après l'équipe, la cuisine et la plonge sont **derrière le comptoir**. Elle
 - **Hypothèse, à vérifier :** les aliments propres et la vaisselle sale passent donc par la même zone, derrière le comptoir.
 - **Non observé :** par où la vaisselle sale revient depuis les tables, qui la collecte, où se trouvent la réception des denrées et le stockage froid.
 
-## Cotes à prendre (toutes non mesurées à ce jour)
+## Le plan coté
+
+Aucune cote n'a encore été mesurée au ruban : toutes les lignes ci-dessous sont « non mesuré ». Rien n'est inventé.
 
 | N° | Cote | Valeur |
 | --- | --- | --- |
@@ -46,7 +48,7 @@ D'après l'équipe, la cuisine et la plonge sont **derrière le comptoir**. Elle
 | 11 | Passage vers la zone derrière le comptoir | non mesuré |
 | 12 | Dimensions d'un carreau du sol | non mesuré |
 
-## Photos
+## Les photos
 
 Seules les photos sans personne identifiable sont publiées ici. Les autres montrent des étudiants et du personnel : elles ne sont pas dans le dépôt.
 
