@@ -28,3 +28,7 @@ VR20_API=dx11 NK_XR_SHOT=300 NK_XR_EXIT=900 jenga run NKXRDemo --config Release 
 Sur la machine de Martial (carte Intel HD Graphics 630), le choix automatique du moteur retient DirectX 12, qui refuse la compilation des shaders (`CreateShader fail 'PBR'`) : le programme s'arrête avec le code 6. La démo d'origine échoue de la même façon. Vulkan ne s'ouvre pas sur cette machine. Le programme accepte donc la variable `VR20_API` (`vulkan`, `dx12`, `dx11`, `opengl`). **DirectX 11 et OpenGL démarrent.**
 
 Le bloc d'envoi des images à un vrai casque (`SubmitEyes`) est désactivé derrière `VR20_CASQUE`, car il ne se compile pas dans cette configuration et ne sert pas au simulateur.
+
+## Régler l'écart entre les yeux
+
+La variable `NK_XR_SIM_IPD` (en mètres) règle l'écart interpupillaire du simulateur. Exemple : `NK_XR_SIM_IPD=0.064` pour 64 mm. Sans elle, le simulateur utilise sa valeur par défaut. Les essais sont dans `docs/simulateur/` (20 mm et 120 mm).
