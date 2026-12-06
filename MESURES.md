@@ -1,0 +1,40 @@
+# Mesures
+
+**Au 6 décembre 2026 : aucune cote valide.** Les 12 lectures du 4 décembre sont gardées ci-dessous comme essais écartés, avec la raison. Elles ne servent à construire aucune pièce.
+
+## Cotes valides
+
+| Quoi | Valeur | Unité | Outil | Par qui | Date |
+| --- | --- | --- | --- | --- | --- |
+| (aucune) | | | | | |
+
+## Essais écartés (4 décembre 2026)
+
+Outil : application de distance par caméra, sur un téléphone Android. Chaque valeur est recopiée de la capture d'écran. L'unité affichée est « mètre ».
+
+| Heure | Valeur affichée | Point visé (d'après la capture) | Pourquoi écarté |
+| --- | --- | --- | --- |
+| 17:08:39 | 69,62 | porte vitrée de l'entrée | incohérente avec les lignes 17:08:46 et 17:09:00 |
+| 17:08:46 | 1,04 | porte vitrée de l'entrée | même cadrage que la ligne précédente, valeur environ 67 fois plus petite |
+| 17:08:49 | 9,63 | sol devant l'entrée | seul point visé au sol, mais non vérifiable |
+| 17:09:00 | 57,48 | porte vitrée de l'entrée | incohérente avec les lignes précédentes |
+| 17:10:08 | 5,74 | fenêtre à barreaux | incohérente avec la ligne suivante |
+| 17:10:09 | 19,85 | fenêtre à barreaux | une seconde après la ligne précédente, même cadrage |
+| 17:11:02 | 17,79 | fenêtre à barreaux | incohérente avec les lignes voisines |
+| 17:11:07 | 35,01 | fenêtre à barreaux | une salle de cantine ne fait pas cette taille |
+| 17:11:43 | 26,19 | mur rayé | taille impossible pour ce mur |
+| 17:11:58 | 762,00 | comptoir | valeur impossible |
+| 17:12:15 | 17,57 | mur du coin de rangement | taille impossible pour ce mur |
+| 17:12:35 | 103,68 | porte vitrée, vue depuis la salle | valeur impossible |
+
+**Pourquoi on les écarte.** Pour un même objet, avec un cadrage presque identique, la valeur est multipliée par plus de 3 en une seconde (fenêtre : 5,74 puis 19,85) ou divisée par environ 67 en sept secondes (porte : 69,62 puis 1,04). Une application de ce type calcule probablement la distance à partir de la hauteur du téléphone et de son inclinaison, ce qui n'a de sens que pour un point au sol : c'est une hypothèse, que nous n'avons pas vérifiée. Dans tous les cas, des valeurs qui se contredisent ne sont pas des mesures.
+
+## Temps d'image
+
+Non mesuré à ce jour par Aristide. À mesurer par chaque membre, sur sa machine, avec la méthode du cours, dès que la pièce vide tourne dans le simulateur.
+
+## Méthode prévue pour la seconde visite
+
+- Outil : mètre ruban, sinon application Mesure de l'iPhone, testée d'abord sur une feuille A4 (29,7 cm) pour noter l'erreur.
+- Origine : un coin de la pièce. Axe x le long du mur le plus long, axe y le long de l'autre mur. Toutes les positions en cm à partir de ce coin.
+- Chaque ligne du tableau « Cotes valides » indique : quoi, valeur, unité, outil, qui, date. Une valeur provisoire est marquée « provisoire », une valeur déduite « calculée » avec sa formule, une valeur absente « non mesuré ».
