@@ -31,10 +31,21 @@ Outil : application de distance par caméra, sur un téléphone Android. Chaque 
 
 ## Temps d'image
 
-Non mesuré à ce jour par Aristide. À mesurer par chaque membre, sur sa machine, avec la méthode du cours, dès que la pièce vide tourne dans le simulateur.
+Temps d'image : voir la section « Temps d'image : mesure de Martial » plus bas. Non mesuré à ce jour par Patrick : à mesurer sur sa machine, avec la méthode du cours.
 
 ## Méthode prévue pour la seconde visite
 
 - Outil : mètre ruban, sinon application Mesure de l'iPhone, testée d'abord sur une feuille A4 (29,7 cm) pour noter l'erreur.
 - Origine : un coin de la pièce. Axe x le long du mur le plus long, axe y le long de l'autre mur. Toutes les positions en cm à partir de ce coin.
 - Chaque ligne du tableau « Cotes valides » indique : quoi, valeur, unité, outil, qui, date. Une valeur provisoire est marquée « provisoire », une valeur déduite « calculée » avec sa formule, une valeur absente « non mesuré ».
+
+## Temps d'image : mesure de Martial (6 décembre 2026)
+
+Mesuré par `src/piece/main.cpp`, simulateur NKXR, DirectX 11, Release, Windows, carte Intel HD Graphics 630. Résultat brut dans `docs/simulateur/temps_image_martial.txt` (780 images après 120 d'échauffement).
+
+| grandeur | médiane | moyenne | max | min |
+|---|---|---|---|---|
+| intervalle entre deux images (ms) | 33,048 | 27,302 | 382,868 | 2,497 |
+| travail de l'image (ms) | 32,157 | 26,175 | 49,842 | 2,285 |
+
+La médiane de l'intervalle correspond à environ 30 images par seconde. **La pièce utilisée mesure 6,00 x 4,00 x 2,80 m : ce sont des valeurs de substitution, pas les dimensions de la cantine.** Une seule exécution a été retenue. La mesure de Patrick reste à faire sur sa machine.
