@@ -1,13 +1,13 @@
 # La pièce : la cantine de l'ENSPY
 
-**État au 12 décembre 2026 : dix-huit cotes sont mesurées au mètre ruban** (tableau « Le plan coté »). Ce qui n'est pas mesuré est écrit « non mesuré ». Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
+**État au 12 décembre 2026 : vingt-deux cotes sont mesurées au mètre ruban** (tableau « Le plan coté »). Ce qui n'est pas mesuré est écrit « non mesuré ». Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
 
 ## Visite
 
 - Visite le vendredi 4 décembre 2026, en fin d'après-midi. Les essais de mesure faits ce jour-là sont horodatés de 17 h 08 à 17 h 12 (voir `MESURES.md`).
 - Lieu : la cantine de l'ENSPY.
 - La cantine n'étant pas ouverte avant la clôture du premier jalon, les mesures n'ont pas pu être reprises ce jour-là.
-- Seconde visite le vendredi 11 décembre 2026, avec un mètre ruban : les dix-huit cotes du tableau ont été prises ce jour-là, par Martial, et trois photos de la cuisine ont été faites derrière le comptoir.
+- Seconde visite le vendredi 11 décembre 2026, avec un mètre ruban : les vingt-deux cotes du tableau ont été prises ce jour-là, par Martial, et trois photos de la cuisine ont été faites derrière le comptoir.
 
 ## Ce qui a été observé (photos et vidéo du 4 décembre)
 
@@ -39,7 +39,7 @@ La partie cuisine et plonge est derrière le comptoir. Elle mesure **1,60 m de p
 
 ## Le plan coté
 
-Dix-huit cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les valeurs sont recopiées telles qu'il les a relevées, converties en centimètres.
+Vingt-deux cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les valeurs sont recopiées telles qu'il les a relevées, converties en centimètres.
 
 | N° | Cote | Valeur (cm) |
 | --- | --- | --- |
@@ -61,17 +61,19 @@ Dix-huit cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban
 | 16 | Étagère : longueur | 138 |
 | 17 | Étagère : largeur | 60 |
 | 18 | Étagère : hauteur | 90 |
+| 19 | Congélateur coffre : longueur | 130 |
+| 20 | Congélateur coffre : largeur | 80 |
+| 21 | Congélateur coffre : hauteur | 76 |
+| 22 | Salle restaurant : longueur, de la porte au mur du fond | 540 |
 
-La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même largeur. Les cotes 1 à 4 viennent de la salle, au niveau de la porte. Les cotes 5 à 7 sont celles d'une table de la salle, les cotes 8, 11 et 12 celles de la table de cuisine, les cotes 13 à 18 celles du réfrigérateur et de l'étagère.
+La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même largeur. Les cotes 1 à 4 viennent de la salle, au niveau de la porte. Les cotes 5 à 7 sont celles d'une table de la salle, les cotes 8, 11 et 12 celles de la table de cuisine, les cotes 13 à 18 celles du réfrigérateur et de l'étagère, les cotes 19 à 21 celles du congélateur coffre. La cote 22 est la longueur de la salle restaurant : avec la largeur de 445 cm (cote 4), la salle fait 540 x 445 cm. La partie cuisine et plonge modélisée dans le programme (445 x 160 cm) est un morceau de cette surface.
 
 **Encore non mesuré** (à prendre à la prochaine visite) :
 
 | Cote | Valeur |
 | --- | --- |
-| Longueur (profondeur) de la salle de service | non mesuré |
 | Longueur du comptoir | non mesuré |
 | Hauteur du comptoir | non mesuré |
-| Congélateur coffre : longueur, largeur, hauteur | non mesuré |
 | Fenêtre à barreaux : largeur, hauteur, hauteur du bas | non mesuré |
 | Position du passage entre la salle et la cuisine | non mesuré |
 | Emplacement et dimensions de la plonge | non mesuré |

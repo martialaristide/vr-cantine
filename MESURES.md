@@ -1,6 +1,6 @@
 # Mesures
 
-**Au 12 décembre 2026 : dix-huit cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
+**Au 12 décembre 2026 : vingt-deux cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
 
 ## Cotes valides
 
@@ -24,6 +24,10 @@
 | Étagère : longueur | 138 | cm | mètre ruban | Martial | 11/12/2026 |
 | Étagère : largeur | 60 | cm | mètre ruban | Martial | 11/12/2026 |
 | Étagère : hauteur | 90 | cm | mètre ruban | Martial | 11/12/2026 |
+| Congélateur coffre : longueur | 130 | cm | mètre ruban | Martial | 11/12/2026 |
+| Congélateur coffre : largeur | 80 | cm | mètre ruban | Martial | 11/12/2026 |
+| Congélateur coffre : hauteur | 76 | cm | mètre ruban | Martial | 11/12/2026 |
+| Salle restaurant : longueur (porte au mur du fond) | 540 | cm | mètre ruban | Martial | 11/12/2026 |
 
 ## Essais écartés (4 décembre 2026)
 
