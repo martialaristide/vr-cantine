@@ -6,7 +6,7 @@
 # mesure = non : au moins une cote est une VALEUR DE SUBSTITUTION, pas une mesure. Le programme
 # l'écrit à l'écran. À remplacer par la mesure, puis lancer generer_obj.sh.
 table_restaurant   objets/table_restaurant.obj   138  59  74   140  -45  0  oui
-table_cuisine      objets/table_cuisine.obj      247  70  85   -60  -40  0  non
+table_cuisine      objets/table_cuisine.obj      247  60  90   -60  -45  0  oui
 congelateur        objets/congelateur.obj        100  60  85  -165   45  0  non
-refrigerateur      objets/refrigerateur.obj       60  60 180   185   45  0  non
-etagere            objets/etagere.obj             60  35 120   120   60  0  non
+refrigerateur      objets/refrigerateur.obj       48  48 141   190   50  0  oui
+etagere            objets/etagere.obj            138  60  90    30   48  0  oui

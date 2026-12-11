@@ -1,13 +1,13 @@
 # La pièce : la cantine de l'ENSPY
 
-**État au 11 décembre 2026 : dix cotes sont mesurées au mètre ruban** (tableau « Le plan coté »). Ce qui n'est pas mesuré est écrit « non mesuré ». Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
+**État au 12 décembre 2026 : dix-huit cotes sont mesurées au mètre ruban** (tableau « Le plan coté »). Ce qui n'est pas mesuré est écrit « non mesuré ». Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
 
 ## Visite
 
 - Visite le vendredi 4 décembre 2026, en fin d'après-midi. Les essais de mesure faits ce jour-là sont horodatés de 17 h 08 à 17 h 12 (voir `MESURES.md`).
 - Lieu : la cantine de l'ENSPY.
 - La cantine n'étant pas ouverte avant la clôture du premier jalon, les mesures n'ont pas pu être reprises ce jour-là.
-- Seconde visite le vendredi 11 décembre 2026, avec un mètre ruban : les dix cotes du tableau ont été prises ce jour-là, par Martial, et trois photos de la cuisine ont été faites derrière le comptoir.
+- Seconde visite le vendredi 11 décembre 2026, avec un mètre ruban : les dix-huit cotes du tableau ont été prises ce jour-là, par Martial, et trois photos de la cuisine ont été faites derrière le comptoir.
 
 ## Ce qui a été observé (photos et vidéo du 4 décembre)
 
@@ -39,7 +39,7 @@ La partie cuisine et plonge est derrière le comptoir. Elle mesure **1,60 m de p
 
 ## Le plan coté
 
-Dix cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les valeurs sont recopiées telles qu'il les a relevées, converties en centimètres.
+Dix-huit cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les valeurs sont recopiées telles qu'il les a relevées, converties en centimètres.
 
 | N° | Cote | Valeur (cm) |
 | --- | --- | --- |
@@ -53,8 +53,16 @@ Dix cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les
 | 8 | Table de cuisine : longueur | 247 |
 | 9 | Partie cuisine et plonge : profondeur | 160 |
 | 10 | Partie cuisine et plonge : largeur | 445 |
+| 11 | Table de cuisine : largeur | 60 |
+| 12 | Table de cuisine : hauteur | 90 |
+| 13 | Réfrigérateur : largeur | 48 |
+| 14 | Réfrigérateur : longueur | 48 |
+| 15 | Réfrigérateur : hauteur | 141 |
+| 16 | Étagère : longueur | 138 |
+| 17 | Étagère : largeur | 60 |
+| 18 | Étagère : hauteur | 90 |
 
-La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même largeur. Les cotes 1 à 4 viennent de la salle, au niveau de la porte.
+La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même largeur. Les cotes 1 à 4 viennent de la salle, au niveau de la porte. Les cotes 5 à 7 sont celles d'une table de la salle, les cotes 8, 11 et 12 celles de la table de cuisine, les cotes 13 à 18 celles du réfrigérateur et de l'étagère.
 
 **Encore non mesuré** (à prendre à la prochaine visite) :
 
@@ -63,10 +71,7 @@ La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même larg
 | Longueur (profondeur) de la salle de service | non mesuré |
 | Longueur du comptoir | non mesuré |
 | Hauteur du comptoir | non mesuré |
-| Table de cuisine : largeur et hauteur | non mesuré |
 | Congélateur coffre : longueur, largeur, hauteur | non mesuré |
-| Réfrigérateur vitré : largeur, profondeur, hauteur | non mesuré |
-| Étagère en plastique : largeur, profondeur, hauteur | non mesuré |
 | Fenêtre à barreaux : largeur, hauteur, hauteur du bas | non mesuré |
 | Position du passage entre la salle et la cuisine | non mesuré |
 | Emplacement et dimensions de la plonge | non mesuré |

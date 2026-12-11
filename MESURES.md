@@ -1,6 +1,6 @@
 # Mesures
 
-**Au 11 décembre 2026 : dix cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
+**Au 12 décembre 2026 : dix-huit cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
 
 ## Cotes valides
 
@@ -16,6 +16,14 @@
 | Table de cuisine : longueur | 247 | cm | mètre ruban | Martial | 11/12/2026 |
 | Cuisine et plonge : profondeur | 160 | cm | mètre ruban | Martial | 11/12/2026 |
 | Cuisine et plonge : largeur | 445 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de cuisine : largeur | 60 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de cuisine : hauteur | 90 | cm | mètre ruban | Martial | 11/12/2026 |
+| Réfrigérateur : largeur | 48 | cm | mètre ruban | Martial | 11/12/2026 |
+| Réfrigérateur : longueur | 48 | cm | mètre ruban | Martial | 11/12/2026 |
+| Réfrigérateur : hauteur | 141 | cm | mètre ruban | Martial | 11/12/2026 |
+| Étagère : longueur | 138 | cm | mètre ruban | Martial | 11/12/2026 |
+| Étagère : largeur | 60 | cm | mètre ruban | Martial | 11/12/2026 |
+| Étagère : hauteur | 90 | cm | mètre ruban | Martial | 11/12/2026 |
 
 ## Essais écartés (4 décembre 2026)
 

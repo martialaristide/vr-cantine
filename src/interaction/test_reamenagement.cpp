@@ -45,7 +45,7 @@ int main() {
 		const int n = ChargerObjets("../piece/objets.txt", s);
 		VERIFIE(n == 5);
 		VERIFIE(Proche(s.m[0].l, 1.38f) && Proche(s.m[0].p, 0.59f) && Proche(s.m[0].h, 0.74f));
-		VERIFIE(s.m[0].mesure && !s.m[1].mesure);
+		VERIFIE(s.m[0].mesure && s.m[1].mesure && s.m[3].mesure && s.m[4].mesure && !s.m[2].mesure);
 		for (int i = 0; i < s.n; ++i) {
 			VERIFIE(Libre(s, i, s.m[i].x, s.m[i].z, s.m[i].quarts));
 		}
