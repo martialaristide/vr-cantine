@@ -1,12 +1,13 @@
 # La pièce : la cantine de l'ENSPY
 
-**État au 6 décembre 2026 : aucune cote n'est encore mesurée.** Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
+**État au 11 décembre 2026 : dix cotes sont mesurées au mètre ruban** (tableau « Le plan coté »). Ce qui n'est pas mesuré est écrit « non mesuré ». Ce fichier dit ce qui a été observé, ce qui manque et comment on le complète. Rien n'y est inventé.
 
 ## Visite
 
 - Visite le vendredi 4 décembre 2026, en fin d'après-midi. Les essais de mesure faits ce jour-là sont horodatés de 17 h 08 à 17 h 12 (voir `MESURES.md`).
 - Lieu : la cantine de l'ENSPY.
-- La cantine n'étant pas ouverte avant la clôture du premier jalon, les mesures n'ont pas pu être reprises. Une seconde visite avec un vrai mètre ruban est nécessaire.
+- La cantine n'étant pas ouverte avant la clôture du premier jalon, les mesures n'ont pas pu être reprises ce jour-là.
+- Seconde visite le vendredi 11 décembre 2026, avec un mètre ruban : les dix cotes du tableau ont été prises ce jour-là, par Martial, et trois photos de la cuisine ont été faites derrière le comptoir.
 
 ## Ce qui a été observé (photos et vidéo du 4 décembre)
 
@@ -17,7 +18,14 @@
 
 ## La cuisine et la plonge
 
-D'après l'équipe, la cuisine et la plonge sont **derrière le comptoir**. Elles ne sont pas visibles depuis la salle : elles n'ont pas été photographiées ni mesurées.
+La partie cuisine et plonge est derrière le comptoir. Elle mesure **1,60 m de profondeur sur 4,45 m de largeur** (cotes 9 et 10). Photos du 11 décembre 2026, prises de ce côté du comptoir :
+
+- **Le comptoir de service.** Un plateau en bois orange, décoré d'un grand motif blanc en forme de feuille, fait face à la cuisine. Au-dessus, le mur est rayé ocre et brun.
+- **Contre le mur du fond.** Un congélateur coffre noir, avec un emballage posé dessus. À sa droite, une table basse en bois qui porte deux boîtes transparentes contenant un produit sec (non identifié) ; dessous, une grande marmite à couvercle métallique.
+- **Les contenants.** Des seaux « mayonnaise » jaune pâle, ouverts ou fermés, dont une pile de seaux vides ; un seau à couvercle vert ; une poubelle turquoise ; quelques pots et tasses posés sur le plan de travail.
+- **Sur la gauche.** Une étagère en plastique turquoise à trois niveaux (tasses, plateaux) et des piles d'assiettes sur un meuble en bois.
+- **Sur la droite.** Un réfrigérateur vitré de boissons. Sur le plan de travail : une poêle, une plaque de cuisson noire, des couteaux, une bouteille d'huile et des seaux de sauces ouverts.
+- **Non observé.** Aucun bac de plonge ni évier n'est visible sur ces trois photos. L'emplacement exact de la plonge reste à photographier et à mesurer.
 
 ## La personne servie
 
@@ -25,28 +33,43 @@ D'après l'équipe, la cuisine et la plonge sont **derrière le comptoir**. Elle
 
 ## Les deux circuits
 
-- **Établi :** la cuisine et la plonge sont toutes deux derrière le comptoir.
+- **Établi :** la cuisine et la plonge sont toutes deux derrière le comptoir, dans une zone de 1,60 m sur 4,45 m (cotes mesurées le 11 décembre).
 - **Hypothèse, à vérifier :** les aliments propres et la vaisselle sale passent donc par la même zone, derrière le comptoir.
 - **Non observé :** par où la vaisselle sale revient depuis les tables, qui la collecte, où se trouvent la réception des denrées et le stockage froid.
 
 ## Le plan coté
 
-Aucune cote n'a encore été mesurée au ruban : toutes les lignes ci-dessous sont « non mesuré ». Rien n'est inventé.
+Dix cotes prises le vendredi 11 décembre 2026 par Martial, au mètre ruban. Les valeurs sont recopiées telles qu'il les a relevées, converties en centimètres.
 
-| N° | Cote | Valeur |
+| N° | Cote | Valeur (cm) |
 | --- | --- | --- |
-| 1 | Longueur de la salle de service | non mesuré |
-| 2 | Largeur de la salle de service | non mesuré |
-| 3 | Hauteur sous plafond | non mesuré |
-| 4 | Largeur de la porte d'entrée | non mesuré |
-| 5 | Longueur du comptoir | non mesuré |
-| 6 | Hauteur du comptoir | non mesuré |
-| 7 | Position du réfrigérateur 1 | non mesuré |
-| 8 | Position du réfrigérateur 2 | non mesuré |
-| 9 | Position du coin de rangement | non mesuré |
-| 10 | Largeur de la fenêtre à barreaux | non mesuré |
-| 11 | Passage vers la zone derrière le comptoir | non mesuré |
-| 12 | Dimensions d'un carreau du sol | non mesuré |
+| 1 | Largeur de la porte | 168 |
+| 2 | Hauteur de la porte | 222 |
+| 3 | Hauteur sous plafond (relevée à l'intérieur) | 339 |
+| 4 | Largeur de la partie restaurant | 445 |
+| 5 | Table de restaurant : longueur | 138 |
+| 6 | Table de restaurant : largeur | 59 |
+| 7 | Table de restaurant : hauteur | 74 |
+| 8 | Table de cuisine : longueur | 247 |
+| 9 | Partie cuisine et plonge : profondeur | 160 |
+| 10 | Partie cuisine et plonge : largeur | 445 |
+
+La cote 10 est identique à la cote 4 : la salle et la cuisine ont la même largeur. Les cotes 1 à 4 viennent de la salle, au niveau de la porte.
+
+**Encore non mesuré** (à prendre à la prochaine visite) :
+
+| Cote | Valeur |
+| --- | --- |
+| Longueur (profondeur) de la salle de service | non mesuré |
+| Longueur du comptoir | non mesuré |
+| Hauteur du comptoir | non mesuré |
+| Table de cuisine : largeur et hauteur | non mesuré |
+| Congélateur coffre : longueur, largeur, hauteur | non mesuré |
+| Réfrigérateur vitré : largeur, profondeur, hauteur | non mesuré |
+| Étagère en plastique : largeur, profondeur, hauteur | non mesuré |
+| Fenêtre à barreaux : largeur, hauteur, hauteur du bas | non mesuré |
+| Position du passage entre la salle et la cuisine | non mesuré |
+| Emplacement et dimensions de la plonge | non mesuré |
 
 ## Les photos
 
@@ -54,3 +77,6 @@ Seules les photos sans personne identifiable sont publiées ici. Les autres mont
 
 - `docs/photos/piece_01_coin_rangement.jpg` : le coin de rangement et le mur nu au-dessus. Recadrée pour retirer les personnes.
 - `docs/photos/piece_02_mur_menu.jpg` : le mur de la fresque du menu. Recadrée pour retirer les personnes.
+- `docs/photos/piece_03_cuisine_congelateur.jpg` : la cuisine vue du comptoir, avec le congélateur coffre, la table basse et les seaux. Sans personne.
+- `docs/photos/piece_04_cuisine_cote_gauche.jpg` : la même zone, côté gauche : l'étagère turquoise, les assiettes, le congélateur. Sans personne.
+- `docs/photos/piece_05_cuisine_cote_droit.jpg` : la même zone, côté droit : le réfrigérateur vitré, la plaque de cuisson, les seaux de sauces. Sans visage.

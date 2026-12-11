@@ -1,12 +1,21 @@
 # Mesures
 
-**Au 6 décembre 2026 : aucune cote valide.** Les 12 lectures du 4 décembre sont gardées ci-dessous comme essais écartés, avec la raison. Elles ne servent à construire aucune pièce.
+**Au 11 décembre 2026 : dix cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
 
 ## Cotes valides
 
 | Quoi | Valeur | Unité | Outil | Par qui | Date |
 | --- | --- | --- | --- | --- | --- |
-| (aucune) | | | | | |
+| Largeur de la porte | 168 | cm | mètre ruban | Martial | 11/12/2026 |
+| Hauteur de la porte | 222 | cm | mètre ruban | Martial | 11/12/2026 |
+| Hauteur sous plafond | 339 | cm | mètre ruban | Martial | 11/12/2026 |
+| Largeur de la partie restaurant | 445 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de restaurant : longueur | 138 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de restaurant : largeur | 59 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de restaurant : hauteur | 74 | cm | mètre ruban | Martial | 11/12/2026 |
+| Table de cuisine : longueur | 247 | cm | mètre ruban | Martial | 11/12/2026 |
+| Cuisine et plonge : profondeur | 160 | cm | mètre ruban | Martial | 11/12/2026 |
+| Cuisine et plonge : largeur | 445 | cm | mètre ruban | Martial | 11/12/2026 |
 
 ## Essais écartés (4 décembre 2026)
 

@@ -5,3 +5,4 @@
 - Le recadrage de deux photos pour retirer les personnes (6 décembre 2026) a été fait avec l'aide de Claude (Anthropic).
 - `src/piece/main.cpp` est dérivé de NKXRDemo, démo du kit Nkentseu (NKXR, Rihen Universe). Les modifications (pièce vide à l'échelle, mesure du temps d'image, choix de l'API graphique, désactivation du bloc casque) ont été rédigées avec l'aide de Claude (Anthropic) le 6 décembre 2026.
 - La mise en forme du journal `journal/22P081.md`, la ligne de Patrick dans `EQUIPE.md` et la mention de validation de la décision 2 (7 décembre 2026) ont été rédigées avec l'aide de Claude (Anthropic), à partir des faits donnés par Patrick.
+- La mise à jour de `docs/PIECE.md` et de `MESURES.md` (11 décembre 2026) a été rédigée avec l'aide de Claude (Anthropic), à partir des cotes, des photos et des réponses données par Martial. Les mesures et les observations sont les siennes.
