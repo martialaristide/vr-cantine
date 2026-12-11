@@ -1,27 +1,44 @@
-# src/piece : la pièce vide à l'échelle
+# src/piece : la pièce à l'échelle et ses meubles
 
 `main.cpp` est la démo NKXRDemo du kit Nkentseu (NKXR, Rihen Universe), modifiée pour ce projet. La boucle XR, la stéréo simulée (deux yeux, souris = tête) et les crochets de capture sont ceux de la démo. Ce qui change :
 
 - la scène est une pièce vide rectangulaire (sol, quatre murs et plafond, plus un mètre virtuel de 1,00 m), en mètres, avec `y = 0` au sol ;
 - les dimensions se règlent en centimètres avec `VR20_LONGUEUR_CM`, `VR20_LARGEUR_CM` et `VR20_HAUTEUR_CM` ;
 - sans ces trois variables, le programme utilise 600 x 400 x 280 cm. **Ce sont des valeurs de substitution, pas des mesures de la cantine.** Le programme l'écrit dans la fenêtre et dans son journal ;
+- **jalon 2 :** cinq meubles, lus dans `objets.txt` et chargés chacun depuis son fichier `.obj` (dossier `objets/`). On les saisit, on les déplace, on les tourne et on les pose (voir « Réaménager la pièce ») ;
+- **jalon 2 :** le déplacement se fait par téléportation avec fondu au noir (voir `DECISIONS.md`, décision 3) ;
 - le temps d'image est mesuré et écrit dans `temps_image.txt` à la fermeture ;
 - la variable `VR20_API` choisit l'API graphique (voir plus bas).
 
 ## Construire et lancer
 
-Ce programme se compile dans l'espace de travail Nkentseu. Il remplace le `main.cpp` de la démo, dont on garde une copie `main.cpp.orig`.
+Ce programme se compile dans l'espace de travail Nkentseu. Il remplace le `main.cpp` de la démo, dont on garde une copie `main.cpp.orig`. Il utilise aussi `src/interaction/reamenagement.h`, qui se copie à côté du `main.cpp`.
 
 ```bash
 S="$HOME/Nkentseu/Nkentseu/Applications/NKXRDemo/src/NKXRDemo"
 cp -n "$S/main.cpp" "$S/main.cpp.orig"
-cp src/piece/main.cpp "$S/main.cpp"
+cp src/piece/main.cpp src/interaction/reamenagement.h "$S/"
 cd "$HOME/Nkentseu/Nkentseu"
 JENGA_TRUST_ALL=1 jenga build --project NKXRDemo --config Release --platform Windows
+export VR20_LONGUEUR_CM=445 VR20_LARGEUR_CM=160 VR20_HAUTEUR_CM=339
+export VR20_DONNEES="$(cygpath -m "$HOME/vr-cantine/src/piece")"
 VR20_API=dx11 NK_XR_SHOT=300 NK_XR_EXIT=900 jenga run NKXRDemo --config Release --platform Windows
 ```
 
-`NK_XR_SHOT=300` enregistre les deux yeux en PNG à l'image 300, et `NK_XR_EXIT=900` ferme le programme à l'image 900.
+`NK_XR_SHOT=300` enregistre les deux yeux en PNG à l'image 300, et `NK_XR_EXIT=900` ferme le programme à l'image 900. Les trois premières variables donnent la zone cuisine et plonge mesurée (4,45 m sur 1,60 m, hauteur 3,39 m) ; `VR20_DONNEES` désigne le dossier qui contient `objets.txt` et `objets/`.
+
+## Réaménager la pièce
+
+| Geste | Effet |
+| --- | --- |
+| clic droit maintenu sur un meuble | le saisir ; il suit le point du sol visé |
+| relâcher | le poser (un message dit où) |
+| R, meuble en main | un quart de tour, refusé s'il n'y a pas la place |
+| clic gauche sur le sol | se téléporter (fondu au noir de 0,12 s de chaque côté) |
+
+Le rayon part de la main simulée, qui suit la tête : on vise avec la souris. Un meuble ne traverse ni un mur ni un autre meuble : s'il est bloqué dans un sens, il glisse dans l'autre. La téléportation est refusée dans un meuble, à moins de 20 cm d'un mur ou pendant qu'on tient un meuble. `VR20_DEPLACEMENT=continu` rend les flèches au déplacement continu de la démo.
+
+**Les cotes des meubles.** `objets.txt` dit, pour chaque meuble, ses dimensions en centimètres et si elles sont mesurées (`oui`) ou de substitution (`non`). Au 11 décembre 2026, seule la table de restaurant (138 x 59 x 74 cm) est entièrement mesurée ; elle sert à essayer le réaménagement, bien qu'elle appartienne à la salle et non à la cuisine. Les quatre autres meubles ont une ou plusieurs dimensions de substitution : la table de cuisine (247 cm de long mesurés, largeur et hauteur de substitution), le congélateur, le réfrigérateur et l'étagère. **Ce ne sont pas des mesures.** Le programme l'écrit dans son journal et à l'écran. Pour les remplacer : corriger la ligne dans `objets.txt`, passer `mesure` à `oui`, noter la cote dans `MESURES.md`, puis lancer `bash generer_obj.sh` pour refaire les fichiers `.obj`.
 
 ## Choix de l'API graphique (important)
 

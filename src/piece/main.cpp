@@ -13,6 +13,14 @@
 //     programme l'écrit dans la fenêtre et dans le journal ;
 //   - le temps d'image est mesuré (intervalle entre deux images et travail de
 //     l'image) et écrit dans temps_image.txt à la fermeture.
+// Jalon 2 : on réaménage la pièce.
+//   - cinq meubles lus dans objets.txt, chacun chargé depuis son fichier .obj
+//     (dossier désigné par VR20_DONNEES) ;
+//   - clic droit maintenu = saisir le meuble visé et le déplacer ; R = un quart de
+//     tour ; relâcher = poser. Un meuble ne traverse ni un mur ni un autre meuble ;
+//   - déplacement par TÉLÉPORTATION (clic gauche sur le sol visé), avec un fondu au
+//     noir : voir DECISIONS.md, décision 3. VR20_DEPLACEMENT=continu rend les flèches
+//     au déplacement continu de la démo.
 // Reste de l'en-tête d'origine ci-dessous.
 // =============================================================================
 // =============================================================================
@@ -69,6 +77,9 @@
 #include "NKRenderer/Tools/Overlay/NkOverlayRenderer.h"
 
 #include "NKXR/NKXR.h"
+
+// Jalon 2 : saisir, poser et se téléporter (calcul pur, copié à côté de ce fichier).
+#include "reamenagement.h"
 
 #include <cstdlib>
 #include <cstdio>  // snprintf : chemins des captures d'agent, comme le modeleur
@@ -271,6 +282,31 @@ int nkmain(const NkEntryState &state) {
 	room.provisional = !roomGiven;
 	logger.Infof("[VR20] Piece %.2f x %.2f x %.2f m (%s)\n", room.length, room.width, room.height,
 				 room.provisional ? "SUBSTITUTION, PAS DES MESURES" : "cotes fournies");
+
+	// Jalon 2 : les meubles. objets.txt et le dossier objets/ sont dans VR20_DONNEES
+	// (par exemple le dossier src/piece du dépôt).
+	const char *donneesEnv = getenv("VR20_DONNEES");
+	const char *donnees = (donneesEnv != nullptr && *donneesEnv != '\0') ? donneesEnv : ".";
+	vr20::Scene scene;
+	vr20::Vider(scene, { room.length, room.width, room.height });
+	{
+		char objetsTxt[512];
+		snprintf(objetsTxt, sizeof(objetsTxt), "%s/objets.txt", donnees);
+		const int lus = vr20::ChargerObjets(objetsTxt, scene);
+		logger.Infof("[VR20] %d meuble(s) lus dans %s\n", lus, objetsTxt);
+		for (int i = 0; i < scene.n; ++i) {
+			const vr20::Meuble &m = scene.m[i];
+			logger.Infof("[VR20]   %s : %.2f x %.2f x %.2f m (%s) en x=%.2f z=%.2f%s\n", m.nom, m.l, m.p, m.h,
+						 m.mesure ? "cotes mesurees" : "DIMENSIONS DE SUBSTITUTION", m.x, m.z,
+						 vr20::Libre(scene, i, m.x, m.z, m.quarts) ? "" : " [HORS DE LA PIECE OU EN COLLISION]");
+		}
+	}
+	const char *deplacementEnv = getenv("VR20_DEPLACEMENT");
+	const bool modeContinu = (deplacementEnv != nullptr && strcmp(deplacementEnv, "continu") == 0);
+	logger.Infof("[VR20] Deplacement : %s\n", modeContinu ? "CONTINU (fleches)" : "TELEPORTATION (clic gauche) avec fondu");
+	vr20::Fondu fondu;
+	memset(&fondu, 0, sizeof(fondu));
+	NkMeshHandle meubleMesh[nkxr::NK_XR_EYE_COUNT][vr20::kMaxMeubles];
 
 	// ── 1) Fenêtre ────────────────────────────────────────────────────────────
 	NkWindowConfig winCfg;
@@ -588,6 +624,19 @@ int nkmain(const NkEntryState &state) {
 			shadow->GetConfig().autoFitDirectional = true;
 		}
 
+		// Les meubles : un maillage par meuble ET par oeil (chaque oeil a son
+		// propre MeshSystem). Import renvoie le cube de repli si le fichier ne
+		// charge pas : on le detecte et on le dit, au lieu de dessiner un faux cube.
+		for (int i = 0; i < scene.n; ++i) {
+			char chemin[600];
+			snprintf(chemin, sizeof(chemin), "%s/%s", donnees, scene.m[i].fichier);
+			NkMeshSystem *ms = rEye[e]->GetMeshSystem();
+			meubleMesh[e][i] = ms->Import(NkString(chemin));
+			if (meubleMesh[e][i].id == ms->GetCube().id) {
+				logger.Errorf("[VR20] Oeil %u : le fichier %s ne s'est pas charge (cube de repli).\n", e, chemin);
+			}
+		}
+
 		nkxr::NkXrSwapchainDesc scDesc;
 		scDesc.width = eyeW;
 		scDesc.height = eyeH;
@@ -608,11 +657,14 @@ int nkmain(const NkEntryState &state) {
 		{ "deplacer", nkxr::NkXrActionType::NK_XR_ACTION_VEC2, nkxr::NkXrActionUsage::NK_XR_USAGE_MOVE });
 	const nkxr::NkXrActionHandle actHaptic = actions.CreateAction(
 		{ "vibrer", nkxr::NkXrActionType::NK_XR_ACTION_HAPTIC, nkxr::NkXrActionUsage::NK_XR_USAGE_HAPTIC });
+	const nkxr::NkXrActionHandle actGrab = actions.CreateAction(
+		{ "saisir", nkxr::NkXrActionType::NK_XR_ACTION_BOOL, nkxr::NkXrActionUsage::NK_XR_USAGE_GRAB });
 	xrSession->AttachActionSet(actions);
 
 	// ── 5) Événements fenêtre ─────────────────────────────────────────────────
 	bool running = true;
 	bool pendingResize = false;
+	bool pendingRotate = false; // touche R : un quart de tour du meuble tenu
 	uint32 pendingW = W, pendingH = H;
 	NkEventSystem &events = NkEvents();
 
@@ -626,6 +678,9 @@ int nkmain(const NkEntryState &state) {
 			// Échap suit le chemin PROPRE : RequestExit → STOPPING → End —
 			// exactement ce qu'exigera le runtime du casque.
 			xrSession->RequestExit();
+		}
+		else if (e->GetKey() == NkKey::NK_R) {
+			pendingRotate = true;
 		}
 	});
 	events.AddEventCallback<NkWindowResizeEvent>([&](NkWindowResizeEvent *e) {
@@ -807,7 +862,7 @@ int nkmain(const NkEntryState &state) {
 			locoDt = 1.f / 36.f;
 		}
 		nkxr::NkXrActionStateVec2 moveState;
-		if (xrSession->GetActionStateVec2(actMove, moveState) && moveState.active && haveViews) {
+		if (modeContinu && xrSession->GetActionStateVec2(actMove, moveState) && moveState.active && haveViews) {
 			NkVec3f flatForward = nkxr::NkXrForward(views[0].orientation);
 			flatForward.y = 0.f;
 			const float32 forwardLen = flatForward.Len();
@@ -823,6 +878,56 @@ int nkmain(const NkEntryState &state) {
 		// DESSINÉE dans la scène — la preuve visible du 6DoF des manettes.
 		nkxr::NkXrPose aimPose;
 		const bool haveHand = xrSession->LocateActionPose(actAim, stageSpace, frameState.predictedDisplayTime, aimPose);
+
+		// ── Réaménagement et téléportation (jalon 2) ─────────────────────────
+		// Le rayon part de la main et suit son orientation. Clic droit maintenu :
+		// saisir le meuble visé, le faire glisser sur le sol, le poser au relâché.
+		nkxr::NkXrActionStateBool grabState;
+		xrSession->GetActionStateBool(actGrab, grabState);
+		int meubleVise = -1;
+		if (haveHand) {
+			const NkVec3f ao = aimPose.position + worldOffset;
+			const NkVec3f ad = nkxr::NkXrForward(aimPose.orientation);
+			const vr20::Vec3 rayO = { ao.x, ao.y, ao.z };
+			const vr20::Vec3 rayD = { ad.x, ad.y, ad.z };
+			float solX = 0.f;
+			float solZ = 0.f;
+			const bool solOk = vr20::SolVise(rayO, rayD, solX, solZ);
+			meubleVise = vr20::Viser(scene, rayO, rayD, 6.f);
+			if (grabState.current) {
+				if (scene.saisi < 0 && grabState.changed && meubleVise >= 0) {
+					const vr20::Meuble &cible = scene.m[meubleVise];
+					vr20::Saisir(scene, meubleVise, solOk ? solX : cible.x, solOk ? solZ : cible.z);
+					xrSession->ApplyHaptic(actHaptic, 0.5f, 0.05f);
+				}
+				else if (scene.saisi >= 0 && solOk) {
+					vr20::Deplacer(scene, solX, solZ);
+				}
+			}
+			else if (scene.saisi >= 0) {
+				const vr20::Meuble &pose = scene.m[scene.saisi];
+				logger.Infof("[VR20] Meuble pose : %s en x=%.2f z=%.2f m, %d quart(s) de tour\n", pose.nom, pose.x,
+							 pose.z, pose.quarts);
+				vr20::Poser(scene);
+			}
+			// Déplacement par téléportation : clic gauche sur un sol libre.
+			if (!modeContinu && selectState.changed && selectState.current && scene.saisi < 0 && !fondu.actif &&
+				solOk && vr20::CibleTeleport(scene, solX, solZ)) {
+				vr20::DemarrerFondu(fondu, solX, solZ, 0.12f);
+			}
+		}
+		if (pendingRotate) {
+			pendingRotate = false;
+			if (!vr20::Tourner(scene)) {
+				logger.Info("[VR20] Rotation refusee : rien en main, ou pas la place de tourner.");
+			}
+		}
+		// Le déplacement a lieu pendant que l'écran est noir.
+		if (vr20::AvancerFondu(fondu, locoDt) && haveViews) {
+			const NkVec3f tete = (views[0].position + views[1].position) * 0.5f;
+			worldOffset.x = fondu.cx - tete.x;
+			worldOffset.z = fondu.cz - tete.z;
+		}
 
 		// VRAIES MAINS (sans manettes) : 26 articulations par main quand le
 		// casque les voit. Les deux systèmes coexistent — poser les manettes
@@ -871,6 +976,25 @@ int nkmain(const NkEntryState &state) {
 
 				r3d->BeginScene(sctx);
 				SubmitRoom(r3d, r->GetMeshSystem(), room);
+				for (int i = 0; i < scene.n; ++i) {
+					const vr20::Meuble &m = scene.m[i];
+					static const NkVec3f couleurs[5] = { { 0.70f, 0.50f, 0.30f }, { 0.60f, 0.62f, 0.66f },
+														 { 0.85f, 0.88f, 0.92f }, { 0.45f, 0.62f, 0.78f },
+														 { 0.30f, 0.65f, 0.65f } };
+					NkDrawCall3D dc;
+					dc.mesh = meubleMesh[e][i];
+					dc.transform = NkMat4f::Translate(NkVec3f(m.x, 0.f, m.z)) *
+								   NkMat4f::RotationY(math::NkAngle(90.f * float32(m.quarts)));
+					const float32 demi = (vr20::DemiX(m) > vr20::DemiZ(m)) ? vr20::DemiX(m) : vr20::DemiZ(m);
+					dc.aabb = { { m.x - demi, 0.f, m.z - demi }, { m.x + demi, m.h, m.z + demi } };
+					dc.castShadow = false;
+					dc.tint = (scene.saisi == i) ? NkVec3f{ 1.f, 0.55f, 0.15f }
+							  : (meubleVise == i) ? NkVec3f{ 0.95f, 0.95f, 0.35f }
+												  : couleurs[i % 5];
+					dc.metallic = 0.f;
+					dc.roughness = 0.7f;
+					r3d->Submit(dc);
+				}
 				if (haveHand) {
 					// La main droite : un petit pavé allongé qui suit la
 					// manette (ou la main simulée) — orientation comprise.
@@ -957,12 +1081,36 @@ int nkmain(const NkEntryState &state) {
 					// Séparateur central : sans lui, l'œil cherche la couture.
 					r2d->FillRect({ float32(W) * 0.5f - 1.f, 0.f, 2.f, float32(H) }, { 0.f, 0.f, 0.f, 1.f });
 				}
+				// Fondu au noir de la téléportation (écran du simulateur).
+				const float32 noir = vr20::OpaciteFondu(fondu);
+				if (noir > 0.001f) {
+					r2d->FillRect({ 0.f, 0.f, float32(W), float32(H) }, { 0.f, 0.f, 0.f, noir });
+				}
 				char hudRoom[200];
 				snprintf(hudRoom, sizeof(hudRoom), "piece %.2f x %.2f x %.2f m - %s", room.length, room.width,
 						 room.height, room.provisional ? "DIMENSIONS DE SUBSTITUTION, PAS DES MESURES" : "cotes fournies");
-				overlay->DrawText({ 12.f, 20.f }, "VR-20 — pièce vide à l'échelle : stéréo SIMULÉE (NKXR Simulator)");
+				overlay->DrawText({ 12.f, 20.f }, "VR-20 — pièce à l'échelle et meubles : stéréo SIMULÉE (NKXR Simulator)");
 				overlay->DrawText({ 12.f, 40.f }, hudRoom);
 				overlay->DrawText({ 12.f, 60.f }, "souris = tête | ZQSD/WASD | Espace/C = monter/descendre | Échap = quitter");
+				overlay->DrawText({ 12.f, 80.f }, "clic droit maintenu = saisir | R = quart de tour | clic gauche = se téléporter");
+				{
+					int mesures = 0;
+					for (int i = 0; i < scene.n; ++i) {
+						mesures += scene.m[i].mesure ? 1 : 0;
+					}
+					char hudMeubles[220];
+					if (scene.saisi >= 0) {
+						snprintf(hudMeubles, sizeof(hudMeubles), "en main : %s (%s) | %d meuble(s) sur %d aux cotes mesurees",
+								 scene.m[scene.saisi].nom,
+								 scene.m[scene.saisi].mesure ? "cotes mesurees" : "DIMENSIONS DE SUBSTITUTION", mesures,
+								 scene.n);
+					}
+					else {
+						snprintf(hudMeubles, sizeof(hudMeubles), "%d meuble(s), %d aux cotes mesurees (les autres : dimensions de substitution)",
+								 scene.n, mesures);
+					}
+					overlay->DrawText({ 12.f, 100.f }, hudMeubles);
+				}
 				overlay->EndOverlay();
 			}
 

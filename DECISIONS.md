@@ -19,3 +19,13 @@ Proposition d'Aristide, validée par Patrick le 7 décembre 2026.
 - **Choix :** option B, avec un type enregistré pour chaque cas : franc, contact, superposition, poste commun.
 - **Raison :** en hygiène, un endroit où le propre et le sale se rejoignent pose problème même sans traversée. Le calcul se fait avec des produits vectoriels sur des coordonnées entières en centimètres : le résultat est exact, sans tolérance à régler.
 - **Conséquence :** l'interface pourra distinguer les types. Les coordonnées devront venir de vraies cotes mesurées.
+
+## Décision 3 : le mode de déplacement (11 décembre 2026)
+
+- **Problème :** comment la personne servie se déplace dans une zone de 4,45 m sur 1,60 m, alors qu'elle n'a jamais mis de casque.
+- **Option A :** le déplacement continu au stick (aux flèches dans le simulateur), comme dans la démo d'origine, qui avance à 2,5 m/s.
+- **Option B :** la téléportation. On vise un point libre du sol et on déclenche : l'écran passe au noir en 0,12 s, la tête arrive, l'écran revient en 0,12 s. Le déplacement a lieu pendant que l'écran est noir.
+- **Choix :** option B, par défaut. L'option A reste disponible avec `VR20_DEPLACEMENT=continu`.
+- **Raison :** avec l'option A, l'image bouge sans que le corps bouge, et les démarrages et arrêts sont des accélérations que l'œil voit ; le tableau de risque du cours classe l'accélération et la rotation parmi les mouvements les plus risqués. À 2,5 m/s, on traverse la pièce en moins de 2 secondes. Avec l'option B, aucune image ne glisse. La personne servie est la plus exposée, puisqu'elle n'a jamais porté de casque.
+- **Limite :** ce choix s'appuie sur le cours, pas sur une mesure de confort. Il n'a été essayé sur aucune personne. Il sera vérifié à l'essai de la personne servie.
+- **Conséquence :** la téléportation est refusée dans un meuble, à moins de 20 cm d'un mur, ou pendant qu'on tient un meuble.

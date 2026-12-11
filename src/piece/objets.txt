@@ -1,0 +1,12 @@
+# Les meubles de la pièce : un .obj par meuble, chargé par main.cpp.
+# nom fichier longueur_cm profondeur_cm hauteur_cm x_cm z_cm quarts_de_tour mesure
+# x et z : centre du meuble, en cm, par rapport au centre de la pièce (x le long de la longueur,
+# z le long de la largeur). Position de départ du rangement, à l'intérieur de la pièce.
+# mesure = oui : toutes les cotes du meuble sont mesurées au ruban (voir MESURES.md).
+# mesure = non : au moins une cote est une VALEUR DE SUBSTITUTION, pas une mesure. Le programme
+# l'écrit à l'écran. À remplacer par la mesure, puis lancer generer_obj.sh.
+table_restaurant   objets/table_restaurant.obj   138  59  74   140  -45  0  oui
+table_cuisine      objets/table_cuisine.obj      247  70  85   -60  -40  0  non
+congelateur        objets/congelateur.obj        100  60  85  -165   45  0  non
+refrigerateur      objets/refrigerateur.obj       60  60 180   185   45  0  non
+etagere            objets/etagere.obj             60  35 120   120   60  0  non
