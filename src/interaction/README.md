@@ -10,7 +10,7 @@
 clang++ -std=c++17 -Wall -Wextra test_reamenagement.cpp -o test_reamenagement && ./test_reamenagement
 ```
 
-Il doit afficher `45 verifications, 0 echec(s)`.
+Il doit afficher `51 verifications, 0 echec(s)`.
 
 ## À venir
 

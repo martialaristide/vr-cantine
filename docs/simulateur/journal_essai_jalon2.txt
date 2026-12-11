@@ -1,0 +1,49 @@
+[2026-12-12 00:10:01.709] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:10:02.425] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : table_restaurant en x=1.48 z=-0.49 m, 0 quart(s) de tour
+[2026-12-12 00:10:08.392] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:10:10.990] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:10:13.024] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : table_cuisine en x=-0.60 z=-0.40 m, 0 quart(s) de tour
+[2026-12-12 00:10:19.956] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 1 quart(s) de tour, en x=1.85 z=0.45 m
+[2026-12-12 00:10:21.173] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 2 quart(s) de tour, en x=1.85 z=0.45 m
+[2026-12-12 00:10:21.855] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 3 quart(s) de tour, en x=1.85 z=0.45 m
+[2026-12-12 00:10:22.189] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 0 quart(s) de tour, en x=1.85 z=0.45 m
+[2026-12-12 00:10:22.473] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 1 quart(s) de tour, en x=1.85 z=0.45 m
+[2026-12-12 00:10:22.689] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : refrigerateur en x=1.85 z=0.45 m, 1 quart(s) de tour
+[2026-12-12 00:10:23.155] [INF] [default] [main.cpp:936 in nkmain] -> [VR20] Rotation refusee : rien en main (clic droit maintenu sur un meuble, puis R).
+[2026-12-12 00:10:24.472] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 2 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:10:25.023] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 3 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:10:25.355] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 0 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:10:25.723] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 1 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:10:26.022] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : refrigerateur en x=1.81 z=0.41 m, 1 quart(s) de tour
+[2026-12-12 00:10:28.356] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : etagere, 1 quart(s) de tour, en x=1.21 z=0.50 m
+[2026-12-12 00:10:29.205] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : etagere, 2 quart(s) de tour, en x=1.21 z=0.50 m
+[2026-12-12 00:10:30.771] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : etagere, 3 quart(s) de tour, en x=1.21 z=0.50 m
+[2026-12-12 00:10:31.672] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : etagere, 0 quart(s) de tour, en x=1.21 z=0.50 m
+[2026-12-12 00:10:32.371] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : etagere en x=1.21 z=0.50 m, 0 quart(s) de tour
+[2026-12-12 00:10:47.203] [INF] [default] [main.cpp:923 in nkmain] -> [VR20] Teleportation vers x=-0.21 z=0.19 m
+[2026-12-12 00:10:49.752] [INF] [default] [main.cpp:923 in nkmain] -> [VR20] Teleportation vers x=-0.42 z=0.38 m
+[2026-12-12 00:10:52.502] [INF] [default] [main.cpp:923 in nkmain] -> [VR20] Teleportation vers x=-0.63 z=0.57 m
+[2026-12-12 00:10:54.751] [INF] [default] [main.cpp:919 in nkmain] -> [VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.
+[2026-12-12 00:10:55.551] [INF] [default] [main.cpp:919 in nkmain] -> [VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.
+[2026-12-12 00:10:56.735] [INF] [default] [main.cpp:919 in nkmain] -> [VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.
+[2026-12-12 00:11:00.933] [INF] [default] [main.cpp:919 in nkmain] -> [VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.
+[2026-12-12 00:11:01.783] [INF] [default] [main.cpp:919 in nkmain] -> [VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.
+[2026-12-12 00:11:11.083] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:11.816] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : table_restaurant en x=1.53 z=-0.49 m, 0 quart(s) de tour
+[2026-12-12 00:11:23.681] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : etagere, 1 quart(s) de tour, en x=1.21 z=0.50 m
+[2026-12-12 00:11:25.430] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : etagere en x=1.21 z=0.50 m, 1 quart(s) de tour
+[2026-12-12 00:11:28.081] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 2 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:11:28.531] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 3 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:11:28.947] [INF] [default] [main.cpp:932 in nkmain] -> [VR20] Meuble tourne : refrigerateur, 0 quart(s) de tour, en x=1.81 z=0.41 m
+[2026-12-12 00:11:29.331] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : refrigerateur en x=1.81 z=0.41 m, 0 quart(s) de tour
+[2026-12-12 00:11:32.630] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:32.896] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:33.113] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:33.380] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:33.863] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : table_cuisine en x=-0.62 z=-0.41 m, 0 quart(s) de tour
+[2026-12-12 00:11:37.929] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:38.146] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:38.379] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:38.547] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:38.713] [INF] [default] [main.cpp:939 in nkmain] -> [VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).
+[2026-12-12 00:11:39.128] [INF] [default] [main.cpp:909 in nkmain] -> [VR20] Meuble pose : congelateur en x=-1.65 z=0.45 m, 0 quart(s) de tour

@@ -33,7 +33,7 @@ VR20_API=dx11 NK_XR_SHOT=300 NK_XR_EXIT=900 jenga run NKXRDemo --config Release 
 | --- | --- |
 | clic droit maintenu sur un meuble | le saisir ; il suit le point du sol visé |
 | relâcher | le poser (un message dit où) |
-| R, meuble en main | un quart de tour, refusé s'il n'y a pas la place |
+| R, meuble en main | un quart de tour ; contre un mur, le meuble est rentré juste ce qu'il faut pour tenir ; refusé s'il n'y a pas la place (autre meuble, ou plus grand que la pièce dans ce sens) |
 | clic gauche sur le sol | se téléporter (fondu au noir de 0,12 s de chaque côté) |
 
 Le rayon part de la main simulée, qui suit la tête : on vise avec la souris. Un meuble ne traverse ni un mur ni un autre meuble : s'il est bloqué dans un sens, il glisse dans l'autre. La téléportation est refusée dans un meuble, à moins de 20 cm d'un mur ou pendant qu'on tient un meuble. `VR20_DEPLACEMENT=continu` rend les flèches au déplacement continu de la démo.

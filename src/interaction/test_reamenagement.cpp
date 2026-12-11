@@ -67,24 +67,50 @@ int main() {
 		VERIFIE(Libre(s, 0, 0.f, 0.5f, 0));
 	}
 
-	// 3) Rotation : un quart de tour echange l'emprise, refuse faute de place.
+	// 3) Rotation : echange l'emprise, rentre le meuble s'il est contre un mur,
+	//    refuse faute de place, et distingue « rien en main ».
 	{
 		Scene s;
 		Vider(s, piece);
 		s.m[0] = Boite("table", 2.0f, 0.5f, 0.8f, 0.f, 0.f, 0);
 		s.n = 1;
 		Saisir(s, 0, 0.f, 0.f);
-		VERIFIE(!Tourner(s)); // 2,0 m de long en travers d'une pièce large de 1,60 m : impossible
+		VERIFIE(Tourner(s) == Rotation::PasLaPlace); // 2,0 m en travers d'une piece large de 1,60 m
 		VERIFIE(s.m[0].quarts == 0);
 		s.m[0].l = 1.0f;
-		VERIFIE(Tourner(s));
+		VERIFIE(Tourner(s) == Rotation::Faite);
 		VERIFIE(s.m[0].quarts == 1 && Proche(DemiX(s.m[0]), 0.25f) && Proche(DemiZ(s.m[0]), 0.5f));
 		for (int k = 0; k < 3; ++k) {
 			Tourner(s);
 		}
 		VERIFIE(s.m[0].quarts == 0);
 		Poser(s);
-		VERIFIE(!Tourner(s)); // rien en main
+		VERIFIE(Tourner(s) == Rotation::RienEnMain);
+	}
+	{
+		// contre le mur du fond (la piece va jusqu'a z = 0,80) : il est rentre pour tourner
+		Scene s;
+		Vider(s, piece);
+		s.m[0] = Boite("etagere", 0.6f, 0.35f, 1.2f, 1.2f, 0.61f, 0);
+		s.n = 1;
+		Saisir(s, 0, 1.2f, 0.61f);
+		VERIFIE(Tourner(s) == Rotation::Faite);
+		VERIFIE(s.m[0].quarts == 1 && Proche(s.m[0].z, 0.5f) && Proche(s.m[0].x, 1.2f));
+		VERIFIE(Libre(s, 0, s.m[0].x, s.m[0].z, s.m[0].quarts));
+		// l'ecart de saisie a suivi : viser le meme point du sol ne ramene pas le meuble au mur
+		Deplacer(s, 1.2f, 0.61f);
+		VERIFIE(Proche(s.m[0].z, 0.5f));
+	}
+	{
+		// un voisin empeche de tourner : refus, rien ne change
+		Scene s;
+		Vider(s, piece);
+		s.m[0] = Boite("etagere", 0.6f, 0.35f, 1.2f, 1.2f, 0.61f, 0);
+		s.m[1] = Boite("voisin", 0.6f, 0.4f, 1.0f, 1.2f, 0.1f, 0); // z de -0,1 a 0,3
+		s.n = 2;
+		Saisir(s, 0, 1.2f, 0.61f);
+		VERIFIE(Tourner(s) == Rotation::PasLaPlace);
+		VERIFIE(s.m[0].quarts == 0 && Proche(s.m[0].z, 0.61f));
 	}
 
 	// 4) Viser : le plus proche, et pas ce qui est derriere ou trop loin.

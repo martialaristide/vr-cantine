@@ -911,15 +911,32 @@ int nkmain(const NkEntryState &state) {
 				vr20::Poser(scene);
 			}
 			// Déplacement par téléportation : clic gauche sur un sol libre.
-			if (!modeContinu && selectState.changed && selectState.current && scene.saisi < 0 && !fondu.actif &&
-				solOk && vr20::CibleTeleport(scene, solX, solZ)) {
-				vr20::DemarrerFondu(fondu, solX, solZ, 0.12f);
+			if (!modeContinu && selectState.changed && selectState.current && scene.saisi < 0 && !fondu.actif) {
+				if (!solOk) {
+					logger.Info("[VR20] Teleportation refusee : le rayon ne touche pas le sol (baisse le regard).");
+				}
+				else if (!vr20::CibleTeleport(scene, solX, solZ)) {
+					logger.Info("[VR20] Teleportation refusee : cible dans un meuble ou trop pres d'un mur.");
+				}
+				else {
+					vr20::DemarrerFondu(fondu, solX, solZ, 0.12f);
+					logger.Infof("[VR20] Teleportation vers x=%.2f z=%.2f m\n", solX, solZ);
+				}
 			}
 		}
 		if (pendingRotate) {
 			pendingRotate = false;
-			if (!vr20::Tourner(scene)) {
-				logger.Info("[VR20] Rotation refusee : rien en main, ou pas la place de tourner.");
+			const vr20::Rotation tour = vr20::Tourner(scene);
+			if (tour == vr20::Rotation::Faite) {
+				const vr20::Meuble &t = scene.m[scene.saisi];
+				logger.Infof("[VR20] Meuble tourne : %s, %d quart(s) de tour, en x=%.2f z=%.2f m\n", t.nom, t.quarts, t.x,
+							 t.z);
+			}
+			else if (tour == vr20::Rotation::RienEnMain) {
+				logger.Info("[VR20] Rotation refusee : rien en main (clic droit maintenu sur un meuble, puis R).");
+			}
+			else {
+				logger.Info("[VR20] Rotation refusee : pas la place de tourner (mur ou autre meuble).");
 			}
 		}
 		// Le déplacement a lieu pendant que l'écran est noir.

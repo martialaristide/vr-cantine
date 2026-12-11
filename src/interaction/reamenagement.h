@@ -203,18 +203,52 @@ inline void Deplacer(Scene &s, float solX, float solZ) {
 	}
 }
 
-// Un quart de tour du meuble tenu, seulement s'il a la place de tourner.
-inline bool Tourner(Scene &s) {
+// Résultat d'un quart de tour.
+enum class Rotation { Faite, RienEnMain, PasLaPlace };
+
+// Un quart de tour du meuble tenu. Un meuble contre un mur change d'emprise en
+// tournant : on le rentre vers l'intérieur juste ce qu'il faut pour qu'il tienne,
+// puis on vérifie qu'il ne touche aucun autre meuble. Sinon la rotation est refusée.
+inline Rotation Tourner(Scene &s) {
 	if (s.saisi < 0) {
-		return false;
+		return Rotation::RienEnMain;
 	}
 	Meuble &m = s.m[s.saisi];
 	const int q = (m.quarts + 1) & 3;
-	if (!Libre(s, s.saisi, m.x, m.z, q)) {
-		return false;
+	Meuble t = m;
+	t.quarts = q;
+	const float dx = DemiX(t);
+	const float dz = DemiZ(t);
+	const float limX = 0.5f * s.piece.longueur - dx;
+	const float limZ = 0.5f * s.piece.largeur - dz;
+	if (limX < 0.f || limZ < 0.f) {
+		return Rotation::PasLaPlace; // plus grand que la pièce dans ce sens
 	}
+	float x = m.x;
+	float z = m.z;
+	if (x > limX) {
+		x = limX;
+	}
+	if (x < -limX) {
+		x = -limX;
+	}
+	if (z > limZ) {
+		z = limZ;
+	}
+	if (z < -limZ) {
+		z = -limZ;
+	}
+	if (!Libre(s, s.saisi, x, z, q)) {
+		return Rotation::PasLaPlace;
+	}
+	// Le meuble a pu être rentré : on décale aussi l'écart de saisie, pour qu'il
+	// ne saute pas à l'image suivante.
+	s.decalX += x - m.x;
+	s.decalZ += z - m.z;
 	m.quarts = q;
-	return true;
+	m.x = x;
+	m.z = z;
+	return Rotation::Faite;
 }
 
 inline void Poser(Scene &s) {
