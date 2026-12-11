@@ -10,3 +10,4 @@
 - Le correctif du 12 décembre 2026 (quart de tour d'un meuble contre un mur, messages de refus distincts, journal de la téléportation) et ses tests ont été rédigés avec l'aide de Claude (Anthropic). L'essai à la main et son journal sont ceux de Martial.
 - La mise à jour du 12 décembre 2026 (cotes de la table de cuisine, du réfrigérateur et de l'étagère dans `objets.txt`, `PIECE.md`, `MESURES.md`, et fichiers `.obj` régénérés) a été rédigée avec l'aide de Claude (Anthropic), à partir des mesures de Martial.
 - La mise à jour du congélateur et de la longueur de la salle (12 décembre 2026) a été rédigée avec l'aide de Claude (Anthropic), à partir des mesures de Martial.
+- Aide humaine : un camarade de classe de Martial a tenu le mètre ruban pour certaines mesures du 11 décembre 2026 (son nom n'est pas publié).

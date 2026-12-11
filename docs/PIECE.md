@@ -29,7 +29,9 @@ La partie cuisine et plonge est derrière le comptoir. Elle mesure **1,60 m de p
 
 ## La personne servie
 
-À confirmer. D'après les photos, le personnel qui tient le comptoir est le premier utilisateur possible de l'outil. Aucun entretien n'a été mené : son rôle exact et ses besoins ne sont pas connus. Ils seront recueillis lors de la seconde visite et notés ici avec ses mots.
+Un camarade de classe de Martial, rencontré à la cantine lors de la visite. Il a acheté un plat d'œufs et spaghettis garni et des biscuits : c'est lui qui est servi, et c'est lui qui reçoit le plat, donc la personne pour qui la cuisine doit être organisée. Son nom n'est pas écrit dans ce dépôt public. Le même camarade a aussi aidé Martial en tenant le mètre ruban pour certaines des mesures.
+
+Ce qui est établi : ce qu'il a acheté. Ce qui ne l'est pas : ce qu'il attend du service (attente, façon de commander, ce qui le gêne). Aucun entretien n'a été mené. Ses besoins ne seront notés ici qu'avec ses propres mots, après lui avoir posé la question.
 
 ## Les deux circuits
 

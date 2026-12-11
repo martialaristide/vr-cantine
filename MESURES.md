@@ -4,6 +4,8 @@
 
 ## Cotes valides
 
+Les mesures ont été prises par Martial. Un camarade de classe, qui était servi à la cantine ce jour-là, a tenu le mètre ruban pour certaines d'entre elles. Le tableau ne dit pas laquelle : la colonne « Par qui » nomme celui qui a lu et noté la valeur.
+
 | Quoi | Valeur | Unité | Outil | Par qui | Date |
 | --- | --- | --- | --- | --- | --- |
 | Largeur de la porte | 168 | cm | mètre ruban | Martial | 11/12/2026 |
