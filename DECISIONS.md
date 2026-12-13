@@ -22,6 +22,8 @@ Proposition d'Aristide, validée par Patrick le 7 décembre 2026.
 
 ## Décision 3 : le mode de déplacement (11 décembre 2026)
 
+Validée par Patrick le 13 décembre 2026, avec la limite écrite plus bas : le choix vient du cours et doit encore être vérifié à l'essai de la personne servie.
+
 - **Problème :** comment la personne servie se déplace dans une zone de 4,45 m sur 1,60 m, alors qu'elle n'a jamais mis de casque.
 - **Option A :** le déplacement continu au stick (aux flèches dans le simulateur), comme dans la démo d'origine, qui avance à 2,5 m/s.
 - **Option B :** la téléportation. On vise un point libre du sol et on déclenche : l'écran passe au noir en 0,12 s, la tête arrive, l'écran revient en 0,12 s. Le déplacement a lieu pendant que l'écran est noir.
