@@ -54,7 +54,7 @@ Outil : application de distance par caméra, sur un téléphone Android. Chaque 
 
 ## Temps d'image
 
-Temps d'image : voir la section « Temps d'image : mesure de Martial » plus bas. Non mesuré à ce jour par Patrick : à mesurer sur sa machine, avec la méthode du cours.
+Temps d'image : voir la section « Temps d'image : mesure de Martial » plus bas. Mesure de Patrick : voir la section « Temps d'image : mesure de Patrick » plus bas.
 
 ## Méthode prévue pour la seconde visite
 
@@ -78,7 +78,7 @@ La médiane de l'intervalle correspond à environ 30 images par seconde. **La pi
 | Membre | Machine | Méthode | Date | Temps d'image moyen |
 |--------|---------|---------|------|---------------------|
 | Aristide | Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz, Intel HD Graphics 630, Microsoft Windows 10 Professionnel | simulateur NKXR, DirectX 11, Release, 780 images après 120 d'échauffement, une exécution ; temps de travail de l'image | 06/12/2026 | 26,175 ms (intervalle entre images : 27,302 ms) |
-| Patrick | non mesuré | non mesuré | non mesuré | non mesuré |
+| Patrick | Intel(R) Core(TM) i5-2450M CPU @ 2.50GHz, AMD Radeon HD 7400M Series et Intel HD Graphics 3000, Microsoft Windows 10 Famille | simulateur NKXR, DirectX 11, Release, 780 images après 120 d'échauffement, une exécution ; scène du jalon 2 (cuisine 4,45 x 1,60 x 3,39 m, cinq meubles) | 13/12/2026 | 206,835 ms (intervalle entre images : 207,413 ms) |
 
 ## Deuxième exécution : scène avec plafond et mètre virtuel (6 décembre 2026)
 
@@ -94,3 +94,14 @@ Les deux exécutions diffèrent surtout par la moyenne (le travail passe de 26,1
 | Membre | Machine | Méthode | Date | Temps d'image moyen |
 |--------|---------|---------|------|---------------------|
 | Aristide (2e exécution, scène avec plafond et mètre) | même machine que ci-dessus | même méthode, version actuelle du programme | 06/12/2026 | 36,427 ms (intervalle entre images : 37,709 ms) |
+
+## Temps d'image : mesure de Patrick (13 décembre 2026)
+
+Mesuré par `src/piece/main.cpp`, simulateur NKXR, DirectX 11, Release, Windows 10 Famille, processeur Intel Core i5-2450M. La machine a deux cartes graphiques (AMD Radeon HD 7400M et Intel HD Graphics 3000) ; le journal du programme ne dit pas laquelle a servi. Résultat brut dans `docs/simulateur/temps_image_patrick.txt` (780 images après 120 d'échauffement).
+
+| grandeur | médiane | moyenne | max | min |
+|---|---|---|---|---|
+| intervalle entre deux images (ms) | 207,882 | 207,413 | 220,483 | 182,687 |
+| travail de l'image (ms) | 207,270 | 206,835 | 219,603 | 182,482 |
+
+La médiane de l'intervalle correspond à environ 4,8 images par seconde. Une seule exécution. **Cette mesure ne se compare pas directement à celles de Martial** : la scène n'est pas la même (zone cuisine mesurée de 4,45 x 1,60 x 3,39 m avec les cinq meubles du jalon 2, contre la pièce vide de substitution de 6,00 x 4,00 x 2,80 m) et la machine est plus ancienne. Pour comparer, il faudrait mesurer la même version du programme sur les deux machines.
