@@ -12,6 +12,18 @@ clang++ -std=c++17 -Wall -Wextra test_reamenagement.cpp -o test_reamenagement &&
 
 Il doit afficher `51 verifications, 0 echec(s)`.
 
+## Les croisements (jalon 3)
+
+`croisements.h` dit si un segment du circuit des aliments propres et un segment du circuit de la vaisselle sale ont un point commun, et de quel type, selon la décision 2 de `DECISIONS.md` : franc, contact, superposition ou poste commun. Les coordonnées sont des entiers en centimètres, vus du dessus. Le calcul n'utilise que des produits vectoriels sur ces entiers (en `long long`) : il est exact, sans tolérance.
+
+`test_croisements.cpp` vérifie 22 cas, chacun dans ses 8 variantes (ordre des deux segments, sens de parcours de chacun) :
+
+```bash
+clang++ -std=c++17 -Wall -Wextra test_croisements.cpp -o test_croisements && ./test_croisements
+```
+
+Il doit afficher `176 verifications, 0 echec(s)`. Les coordonnées des tests sont des cas d'essai, pas des cotes de la cantine.
+
 ## À venir
 
-Le tracé des circuits (aliments propres, vaisselle sale) et la détection de leurs croisements, selon la décision 2 de `DECISIONS.md`.
+Les deux circuits comme suites de postes, la recherche de tous leurs croisements, puis leur tracé dans la pièce. Les positions des postes devront venir de vraies cotes mesurées.

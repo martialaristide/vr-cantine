@@ -13,3 +13,4 @@
 - Aide humaine : un camarade de classe de Martial a tenu le mètre ruban pour certaines mesures du 11 décembre 2026 (son nom n'est pas publié).
 - La mise en forme du journal de Patrick (semaine 2) et la mention de validation de la décision 3 (13 décembre 2026) ont été rédigées avec l'aide de Claude (Anthropic), à partir des faits donnés par Patrick.
 - La réinstallation de Jenga et de Nkentseu sur la machine de Patrick, la compilation, le lancement de la mesure du temps d'image et la rédaction des ajouts à `MESURES.md` et au journal de Patrick (13 décembre 2026) ont été faits avec l'aide de Claude (Anthropic). Les valeurs sont celles que le programme a écrites sur la machine de Patrick.
+- Le classement des croisements entre deux segments (`src/interaction/croisements.h`) et ses tests (14 décembre 2026) ont été écrits par Patrick avec l'aide de Claude (Anthropic), selon la décision 2.
