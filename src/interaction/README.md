@@ -24,6 +24,20 @@ clang++ -std=c++17 -Wall -Wextra test_croisements.cpp -o test_croisements && ./t
 
 Il doit afficher `176 verifications, 0 echec(s)`. Les coordonnées des tests sont des cas d'essai, pas des cotes de la cantine.
 
+## Les circuits (jalon 3)
+
+`circuits.h` lit les deux circuits dans `circuits.txt` : une ligne par poste, dans l'ordre du parcours (`circuit poste x_cm y_cm mesure`). Le segment i va du poste i au poste i+1. `TrouverCroisements` compare chaque segment propre à chaque segment sale et rend tous les croisements, avec leur type. Une position inconnue s'écrit `? ?` : tant qu'il en reste une, aucun croisement n'est calculé (`-1`). Une position saisie mais non mesurée (`mesure = non`) donne un résultat provisoire. Un poste commun aux deux circuits doit avoir la même position dans les deux. Une ligne fautive est refusée avec son numéro et la raison.
+
+**Au 16 décembre 2026, `circuits.txt` ne contient aucune position** : le trajet des aliments et de la vaisselle n'a pas été observé (voir `docs/PIECE.md`). L'ordre des postes y est une hypothèse, écrite comme telle.
+
+`test_circuits.cpp` vérifie la lecture, les refus et la recherche des croisements, puis lit `circuits.txt` ; il se lance depuis ce dossier :
+
+```bash
+clang++ -std=c++17 -Wall -Wextra test_circuits.cpp -o test_circuits && ./test_circuits
+```
+
+Il doit afficher `38 verifications, 0 echec(s)`.
+
 ## À venir
 
-Les deux circuits comme suites de postes, la recherche de tous leurs croisements, puis leur tracé dans la pièce. Les positions des postes devront venir de vraies cotes mesurées.
+Mesurer les positions des postes à la cantine, puis tracer les deux circuits et leurs croisements dans la pièce.

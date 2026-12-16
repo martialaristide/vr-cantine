@@ -1,0 +1,20 @@
+# Les deux circuits de la cuisine, une ligne par poste, dans l'ordre du parcours.
+# circuit  poste  x_cm  y_cm  mesure
+# x_cm, y_cm : position du poste en cm par rapport au centre de la pièce, x le long de la
+# longueur (445 cm), y le long de la largeur (160 cm), comme x et z dans src/piece/objets.txt.
+# « ? ? » : position non mesurée. mesure = oui seulement pour une position prise au ruban.
+#
+# HYPOTHÈSE, À VÉRIFIER (docs/PIECE.md, « Les deux circuits ») : par où passent les aliments
+# et la vaisselle n'a pas encore été observé, ni où sont la réception des denrées et la plonge.
+# L'ordre ci-dessous suit la marche en avant du cours ; il n'est pas une observation.
+# Le comptoir est dans les deux circuits : c'est l'hypothèse écrite dans PIECE.md (aliments
+# propres et vaisselle sale passent par la même zone, derrière le comptoir).
+# Tant qu'une position vaut « ? », aucun croisement n'est calculé.
+
+propre  reception      ?  ?  non
+propre  refrigerateur  ?  ?  non
+propre  table_cuisine  ?  ?  non
+propre  comptoir       ?  ?  non
+
+sale    comptoir       ?  ?  non
+sale    plonge         ?  ?  non
