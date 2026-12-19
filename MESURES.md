@@ -105,3 +105,27 @@ Mesuré par `src/piece/main.cpp`, simulateur NKXR, DirectX 11, Release, Windows 
 | travail de l'image (ms) | 207,270 | 206,835 | 219,603 | 182,482 |
 
 La médiane de l'intervalle correspond à environ 4,8 images par seconde. Une seule exécution. **Cette mesure ne se compare pas directement à celles de Martial** : la scène n'est pas la même (zone cuisine mesurée de 4,45 x 1,60 x 3,39 m avec les cinq meubles du jalon 2, contre la pièce vide de substitution de 6,00 x 4,00 x 2,80 m) et la machine est plus ancienne. Pour comparer, il faudrait mesurer la même version du programme sur les deux machines.
+
+## Jalon 3 : panneau et son placé (19 décembre 2026)
+
+Mesuré par `src/piece/main.cpp` (simulateur NKXR, DirectX 11, Release, kit R3D 1.1.0, compilé avec le llvm-mingw de NKCode), pièce de 5,40 x 1,60 x 3,39 m, cinq meubles mesurés, tête au centre à 1,70 m. Essais du 19 décembre 2026, de 21 h 45 à 22 h 10. Journal brut : `docs/simulateur/jalon3_journal_programme.txt` (dernier essai).
+
+| grandeur | valeur | origine |
+|---|---|---|
+| densité de l'œil | 9,9 pixels par degré (639 pixels sur 64,3 degrés) | lue par le programme |
+| place de lecture la plus lointaine | 2,86 m du panneau | calculée par le programme (coin de la zone de téléportation) |
+| hauteur de lettre choisie | 100,3 mm | calculée (20 pixels demandent 100,3 mm ; la règle distance / 57 demande 50,1 mm) |
+| pixels couverts par une lettre à cette place | 20,0 | calculé par le programme, verdict LISIBLE |
+| panneau | 2,65 x 0,47 m, 283 pavés, centre en x = 0,00, y = 1,70, z = -0,78 m | construit par le programme |
+| temps d'image (280 images) | médiane 49,906 ms, moyenne 45,655 ms, max 84,854 ms, min 31,425 ms | mesuré |
+| travail de l'image (280 images) | médiane 49,476 ms, moyenne 45,072 ms, max 83,702 ms, min 30,098 ms | mesuré |
+
+Le son : le journal donne la distance tête - source et le gain attendu par notre modèle (1 / distance, plancher à 1 m). Exemples du dernier essai : 1,03 m, gain 0,975 ; 1,55 m, 0,647 ; 2,07 m, 0,482 ; 5,18 m, 0,193 ; 0,98 m, 1,000. L'occlusion est restée à 0 sur 3 pendant tout l'essai (tête à 1,58 ou 1,70 m, source à 1,00 m : les rayons passent au-dessus des meubles). Aucune téléportation réussie pendant ces essais : le décalage de monde est resté à 0,00, donc l'écoute avec décalage n'a été vérifiée que par les tests, pas en simulateur.
+
+**Ce que l'essai a montré (observations de Martial).**
+- Au départ (0,78 m du mur), le texte est lu en entier : « saisir : clic droit maintenu », « tourner : touche R », « aller : clic gauche sur le sol ». La lettre y est très grande.
+- Du bout de la pièce (x = -2,35, z = -0,30, à environ 0,5 m du mur), on ne lit que le début ou la fin de chaque ligne : le panneau est plus large que le champ de vision. **Défaut du panneau.** Largeur 2,65 m, pièce profonde de 1,60 m : en vue de face, il ne tient pas dans les 64 degrés du simulateur. La lisibilité à 2,86 m, place pour laquelle la lettre est calculée, n'a pas été essayée par une personne.
+- Le son : un bip à intervalle régulier est entendu ; il s'affaiblit quand on s'éloigne. Le ronflement grave n'est pas entendu (petits haut-parleurs).
+- Avec les touches ZQSD, la tête est sortie de la pièce (z jusqu'à -2,96 et x jusqu'à 4,54, pour une pièce de x ±2,70 et z ±0,80) : le déplacement libre du simulateur ne s'arrête pas aux murs. Seule la téléportation en tient compte.
+
+La densité de 9,9 pixels par degré est celle de la fenêtre du simulateur, pas celle d'un casque. Nous ne savons pas quelle part du temps d'image vient du panneau : non mesuré.

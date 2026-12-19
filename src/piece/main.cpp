@@ -21,6 +21,15 @@
 //   - déplacement par TÉLÉPORTATION (clic gauche sur le sol visé), avec un fondu au
 //     noir : voir DECISIONS.md, décision 3. VR20_DEPLACEMENT=continu rend les flèches
 //     au déplacement continu de la démo.
+// Jalon 3 : un panneau lisible et un son placé.
+//   - un panneau sur le mur du fond, dans la SCÈNE (pavés posés sur le mur, donc cachés par
+//     les meubles et vus en perspective par chaque œil). Son texte vient de panneau.txt
+//     (quatre lignes, cent caractères au plus). La hauteur des lettres est CALCULÉE : elle couvre
+//     au moins 20 pixels de la place la plus lointaine, avec la vraie résolution de l'œil
+//     (panneau.h, exercices 1 et 2 du chapitre 14) ;
+//   - un son placé (NKAudio) au four : l'auditeur est à la tête PLUS le décalage de la
+//     téléportation, avec l'avant et le haut de la tête, et une occlusion à trois rayons quand un
+//     meuble cache la source (son.h, exercices 7, 8 et 10).
 // Reste de l'en-tête d'origine ci-dessous.
 // =============================================================================
 // =============================================================================
@@ -80,6 +89,9 @@
 
 // Jalon 2 : saisir, poser et se téléporter (calcul pur, copié à côté de ce fichier).
 #include "reamenagement.h"
+#include "panneau.h" // jalon 3 : le panneau lisible dans la scène
+#include "son.h"     // jalon 3 : le son placé (calculs purs)
+#include "NKAudio/NkAudio.h"
 
 #include <cstdlib>
 #include <cstdio>  // snprintf : chemins des captures d'agent, comme le modeleur
@@ -301,12 +313,100 @@ int nkmain(const NkEntryState &state) {
 						 vr20::Libre(scene, i, m.x, m.z, m.quarts) ? "" : " [HORS DE LA PIECE OU EN COLLISION]");
 		}
 	}
+	// Jalon 3 : le texte du panneau (panneau.txt, dans le dossier des données).
+	static vr20::Panneau panneau; // grand tableau de pavés : pas sur la pile
+	bool panneauPret = false;
+	{
+		char panneauTxt[512];
+		snprintf(panneauTxt, sizeof(panneauTxt), "%s/panneau.txt", donnees);
+		bool coupe = false;
+		const int car = vr20::ChargerTexte(panneauTxt, panneau, &coupe);
+		if (car < 0) {
+			logger.Warnf("[VR20] panneau.txt introuvable (%s) : texte par defaut.\n", panneauTxt);
+			snprintf(panneau.lignes[0], sizeof(panneau.lignes[0]), "SAISIR : CLIC DROIT");
+			snprintf(panneau.lignes[1], sizeof(panneau.lignes[1]), "TOURNER : TOUCHE R");
+			snprintf(panneau.lignes[2], sizeof(panneau.lignes[2]), "ALLER : CLIC GAUCHE");
+			panneau.nLignes = 3;
+		}
+		else {
+			logger.Infof("[VR20] Panneau : %d ligne(s), %d caractere(s) dans %s%s\n", panneau.nLignes, car, panneauTxt,
+						 coupe ? " (TEXTE COUPE : 4 lignes de 40 et 100 caracteres au plus)" : "");
+		}
+	}
 	const char *deplacementEnv = getenv("VR20_DEPLACEMENT");
 	const bool modeContinu = (deplacementEnv != nullptr && strcmp(deplacementEnv, "continu") == 0);
 	logger.Infof("[VR20] Deplacement : %s\n", modeContinu ? "CONTINU (fleches)" : "TELEPORTATION (clic gauche) avec fondu");
 	vr20::Fondu fondu;
 	memset(&fondu, 0, sizeof(fondu));
 	NkMeshHandle meubleMesh[nkxr::NK_XR_EYE_COUNT][vr20::kMaxMeubles];
+
+	// Jalon 3 : le son placé. La source est au four : au centre de la table de cuisine si elle existe,
+	// sinon au milieu de la pièce. Un son synthétique (voir CREDITS.md), pas un enregistrement.
+	vr20::SourceSon sonSource = { { 0.f, 1.0f, 0.f }, 1.0f, 20.0f, 0.3f };
+	for (int i = 0; i < scene.n; ++i) {
+		if (strcmp(scene.m[i].nom, "table_cuisine") == 0) {
+			sonSource.position = { scene.m[i].x, 1.0f, scene.m[i].z };
+		}
+	}
+	audio::AudioEngine &moteurSon = audio::AudioEngine::Instance();
+	audio::AudioHandle voixSon;
+	bool sonOk = false;
+	{
+		audio::AudioEngineConfig cfgSon;
+		sonOk = moteurSon.Initialize(cfgSon);
+		if (sonOk) {
+			audio::VoiceParams vp;
+			vp.volume = 0.6f;
+			vp.looping = true;
+			vp.source3d.positional = true;
+			vp.source3d.position[0] = sonSource.position.x;
+			vp.source3d.position[1] = sonSource.position.y;
+			vp.source3d.position[2] = sonSource.position.z;
+			vp.source3d.minDistance = sonSource.distMin; // le plancher d'un metre protege l'oreille
+			vp.source3d.maxDistance = sonSource.distMax;
+			vp.source3d.rolloffFactor = 1.f;
+			vp.source3d.useDoppler = false;
+			const int32 tauxSon = cfgSon.sampleRate;
+			voixSon = moteurSon.PlayProcedural(
+				[tauxSon](float32 *tampon, int32 images, int32 canaux) {
+					// Un ronflement grave (110 et 165 Hz), un souffle leger, et un tic aigu toutes les 2 secondes.
+					static uint64 n = 0;
+					static uint32 bruit = 12345u;
+					const float32 deuxPi = 6.2831853f;
+					const uint64 periode = uint64(tauxSon) * 2u;
+					for (int32 i = 0; i < images; ++i, ++n) {
+						const float32 t = float32(n % periode) / float32(tauxSon);
+						bruit = bruit * 1664525u + 1013904223u;
+						const float32 souffle = (float32((bruit >> 9) & 0xFFFFu) / 32768.f - 1.f) * 0.03f;
+						float32 v = 0.16f * std::sin(deuxPi * 110.f * t) + 0.09f * std::sin(deuxPi * 165.f * t) + souffle;
+						if (t < 0.06f) {
+							v += 0.22f * std::sin(deuxPi * 1200.f * t) * (1.f - t / 0.06f);
+						}
+						for (int32 c = 0; c < canaux; ++c) {
+							tampon[i * canaux + c] = v;
+						}
+					}
+				},
+				vp);
+			sonOk = voixSon.IsValid();
+		}
+	}
+	if (sonOk) {
+		logger.Infof("[VR20] Son : source au four en x=%.2f y=%.2f z=%.2f m, distance min %.1f m, max %.0f m\n",
+					 sonSource.position.x, sonSource.position.y, sonSource.position.z, sonSource.distMin, sonSource.distMax);
+	}
+	else {
+		logger.Warn("[VR20] Son INDISPONIBLE (moteur audio non initialise ou voix refusee) : le jalon continue sans son.");
+	}
+	int sonDernierB3 = -1;
+	float sonDerniereDistance = -100.f;
+	int sonB3Courant = 0;
+	float sonDistCourante = 0.f;
+	float panneauPpd = 0.f;
+	float panneauDmax = 0.f;
+	float panneauDist = 0.f;
+	float panneauPixels = 0.f;
+	vr20::Poste panneauPoste = vr20::Poste::Vu;
 
 	// ── 1) Fenêtre ────────────────────────────────────────────────────────────
 	NkWindowConfig winCfg;
@@ -375,6 +475,7 @@ int nkmain(const NkEntryState &state) {
 			devInfo.context.vulkan.pickPhysicalDevice = &NkXrPickPhysicalDevice;
 			devInfo.context.vulkan.pickPhysicalDeviceUser = xrSession;
 			device = NkDeviceFactory::CreateForApi(NkGraphicsApi::NK_GFX_API_VULKAN, devInfo);
+#ifdef VR20_LIAISON_CASQUE_VULKAN // liaison au vrai casque : absente du kit R3D 1.1.0, donc coupee par defaut
 			if (device != nullptr && device->IsValid()) {
 				auto *vkDevice = static_cast<NkVulkanDevice *>(device);
 				nkxr::NkXrVulkanBinding binding;
@@ -385,6 +486,7 @@ int nkmain(const NkEntryState &state) {
 				binding.queueIndex = 0;
 				xrBound = xrSession->BindVulkan(binding);
 			}
+#endif
 			if (!xrBound) {
 				logger.Warn("[NKXRDemo] Liaison Vulkan/OpenXR échouée — repli sur le SIMULATEUR.");
 			}
@@ -946,6 +1048,68 @@ int nkmain(const NkEntryState &state) {
 			worldOffset.z = fondu.cz - tete.z;
 		}
 
+		// Jalon 3 : le panneau (construit une fois, avec la vraie résolution de l'œil) et le son placé.
+		if (haveViews) {
+			const NkVec3f teteBrute = (views[0].position + views[1].position) * 0.5f;
+			const NkVec3f teteMonde = teteBrute + worldOffset;
+			if (!panneauPret) {
+				const float32 champ = (views[0].fov.angleRight - views[0].fov.angleLeft) * 180.f / math::NK_PI_F;
+				panneauPpd = vr20::PixelsParDegre(float32(eyeW), champ);
+				panneau.cx = 0.f;
+				panneau.cy = 1.7f;
+				panneau.zp = -0.5f * room.width + 0.02f;
+				// La place de lecture la plus lointaine : un des quatre coins de la zone où la téléportation
+				// est permise (à 20 cm des murs), à la hauteur de la tête.
+				const float32 bx = 0.5f * room.length - 0.20f;
+				const float32 bz = 0.5f * room.width - 0.20f;
+				const float32 coins[4][2] = { { -bx, -bz }, { bx, -bz }, { -bx, bz }, { bx, bz } };
+				for (int k = 0; k < 4; ++k) {
+					const float32 d = vr20::DistancePanneau(panneau, coins[k][0], teteMonde.y, coins[k][1]);
+					if (d > panneauDmax) {
+						panneauDmax = d;
+					}
+				}
+				vr20::Construire(panneau, panneauDmax, panneauPpd);
+				panneauPret = true;
+				logger.Infof("[VR20] Panneau : densite %.1f pixels par degre (%u pixels sur %.1f degres), place la plus lointaine a %.2f m\n",
+							 panneauPpd, (unsigned)eyeW, champ, panneauDmax);
+				logger.Infof("[VR20] Panneau : lettre de %.1f mm (20 pixels demandent %.1f mm, la regle distance/57 demande %.1f mm), "
+							 "soit %.1f pixels a cette place : %s\n",
+							 panneau.lettre * 1000.f, vr20::HauteurLettreMin(panneauDmax, panneauPpd) * 1000.f,
+							 vr20::HauteurLettreRegle(panneauDmax) * 1000.f,
+							 vr20::PixelsLettre(panneau.lettre, panneauDmax, panneauPpd),
+							 vr20::NomVerdict(vr20::VerdictPixels(vr20::PixelsLettre(panneau.lettre, panneauDmax, panneauPpd))));
+				logger.Infof("[VR20] Panneau : %.2f x %.2f m, %d pave(s), centre en x=%.2f y=%.2f z=%.2f%s\n", panneau.largeur,
+							 panneau.hauteur, panneau.nPaves, panneau.cx, panneau.cy, panneau.zp,
+							 (panneau.largeur > 0.95f * room.length) ? " [TROP LARGE POUR LE MUR : raccourcir panneau.txt]" : "");
+			}
+			if (panneauPret) {
+				panneauPoste = vr20::PosteVisiteur(panneau, teteMonde.x, teteMonde.y, teteMonde.z);
+				panneauDist = vr20::DistancePanneau(panneau, teteMonde.x, teteMonde.y, teteMonde.z);
+				panneauPixels = vr20::PixelsLettre(panneau.lettre, panneauDist, panneauPpd);
+			}
+			if (sonOk) {
+				// L'auditeur : la tete PLUS le decalage de monde, avec l'avant ET le haut de la tete, a chaque image.
+				const vr20::Vec3 oreille = vr20::PositionAuditeur({ teteBrute.x, teteBrute.y, teteBrute.z }, worldOffset.x, worldOffset.z);
+				const NkVec3f avant = nkxr::NkXrForward(views[0].orientation);
+				const NkVec3f haut = nkxr::NkXrUp(views[0].orientation);
+				moteurSon.SetListenerPosition(oreille.x, oreille.y, oreille.z);
+				moteurSon.SetListenerOrientation(avant.x, avant.y, avant.z, haut.x, haut.y, haut.z);
+				sonB3Courant = vr20::RayonsBloques(scene, oreille, sonSource);
+				moteurSon.SetSourceOcclusion(voixSon, vr20::Occlusion(sonB3Courant));
+				sonDistCourante = vr20::Distance(oreille, sonSource.position);
+				if (sonB3Courant != sonDernierB3 || std::fabs(sonDistCourante - sonDerniereDistance) > 0.5f) {
+					logger.Infof("[VR20] Son : auditeur en x=%.2f y=%.2f z=%.2f m (tete %.2f %.2f + decalage %.2f %.2f), source a %.2f m, "
+								 "gain attendu %.3f, occlusion %d/3\n",
+								 oreille.x, oreille.y, oreille.z, teteBrute.x, teteBrute.z, worldOffset.x, worldOffset.z,
+								 sonDistCourante, vr20::GainInverse(sonDistCourante, sonSource.distMin, sonSource.distMax),
+								 sonB3Courant);
+					sonDernierB3 = sonB3Courant;
+					sonDerniereDistance = sonDistCourante;
+				}
+			}
+		}
+
 		// VRAIES MAINS (sans manettes) : 26 articulations par main quand le
 		// casque les voit. Les deux systèmes coexistent — poser les manettes
 		// suffit à passer de l'un à l'autre, aucun mode à basculer.
@@ -1011,6 +1175,20 @@ int nkmain(const NkEntryState &state) {
 					dc.metallic = 0.f;
 					dc.roughness = 0.7f;
 					r3d->Submit(dc);
+				}
+				// Jalon 3 : le panneau, dans la scène. Un fond sombre et le texte en pavés clairs posés dessus.
+				// Caché par les meubles, vu en perspective par chaque œil ; on ne le dessine pas derrière le mur.
+				if (panneauPret && vr20::PosteVisiteur(panneau, views[e].position.x + worldOffset.x, views[e].position.y,
+														views[e].position.z + worldOffset.z) != vr20::Poste::Dos) {
+					NkMeshSystem *ms = r->GetMeshSystem();
+					SubmitBox(r3d, ms, NkVec3f(panneau.cx, panneau.cy, panneau.zp + 0.010f),
+							  NkVec3f(panneau.largeur, panneau.hauteur, 0.02f), NkVec3f(0.04f, 0.05f, 0.08f));
+					for (int b = 0; b < panneau.nPaves; ++b) {
+						const vr20::Pave &pv = panneau.paves[b];
+						SubmitBox(r3d, ms,
+								  NkVec3f(panneau.cx + 0.5f * (pv.x0 + pv.x1), panneau.cy + 0.5f * (pv.y0 + pv.y1), panneau.zp + 0.024f),
+								  NkVec3f(pv.x1 - pv.x0, pv.y1 - pv.y0, 0.008f), NkVec3f(1.f, 0.96f, 0.80f));
+					}
 				}
 				if (haveHand) {
 					// La main droite : un petit pavé allongé qui suit la
@@ -1127,6 +1305,19 @@ int nkmain(const NkEntryState &state) {
 								 scene.n, mesures);
 					}
 					overlay->DrawText({ 12.f, 100.f }, hudMeubles);
+				}
+				if (panneauPret) {
+					char hudPanneau[240];
+					snprintf(hudPanneau, sizeof(hudPanneau), "panneau : %s a %.1f m | lettre %.0f mm = %.1f pixels (%s) | %.1f px/deg",
+							 vr20::NomPoste(panneauPoste), panneauDist, panneau.lettre * 1000.f, panneauPixels,
+							 vr20::NomVerdict(vr20::VerdictPixels(panneauPixels)), panneauPpd);
+					overlay->DrawText({ 12.f, 120.f }, hudPanneau);
+				}
+				if (sonOk) {
+					char hudSon[200];
+					snprintf(hudSon, sizeof(hudSon), "son : source a %.1f m | gain attendu %.2f | occlusion %d/3 (rayons bloques)",
+							 sonDistCourante, vr20::GainInverse(sonDistCourante, sonSource.distMin, sonSource.distMax), sonB3Courant);
+					overlay->DrawText({ 12.f, 140.f }, hudSon);
 				}
 				overlay->EndOverlay();
 			}
@@ -1262,6 +1453,10 @@ int nkmain(const NkEntryState &state) {
 	}
 
 	// ── 7) Fermeture propre ───────────────────────────────────────────────────
+	if (sonOk) {
+		moteurSon.Stop(voixSon);
+		moteurSon.Shutdown();
+	}
 	device->WaitIdle();
 	for (uint32 e = 0; e < nkxr::NK_XR_EYE_COUNT; ++e) {
 		if (eyeSwapchains[e] != nullptr) {

@@ -17,3 +17,7 @@ Projet de réalité virtuelle en C++ (cours ANI-4087). Une pièce réelle, une c
 ## Règle de l'équipe
 
 Aucune mesure inventée. Ce qui n'est pas mesuré est écrit comme tel.
+
+## Kit utilisé
+
+R3D 1.1.0 (kit du cours, publié le 11 décembre 2026), avec Jenga 2.12.1 et le compilateur llvm-mingw de NKCode. Le kit n'est pas dans ce dépôt. La liaison à un vrai casque (OpenXR avec Vulkan) est coupée par défaut : elle utilise des appels absents de ce kit. Seul le simulateur est essayé.
