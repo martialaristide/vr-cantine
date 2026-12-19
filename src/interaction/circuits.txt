@@ -10,11 +10,21 @@
 # Le comptoir est dans les deux circuits : c'est l'hypothèse écrite dans PIECE.md (aliments
 # propres et vaisselle sale passent par la même zone, derrière le comptoir).
 # Tant qu'une position vaut « ? », aucun croisement n'est calculé.
+#
+# POSITIONS DE SUBSTITUTION (19 décembre 2026), PAS DES MESURES : mesure = non partout.
+# Elles servent à tracer les circuits et à essayer la recherche des croisements dans la
+# pièce, en attendant les positions prises au ruban.
+# - refrigerateur et table_cuisine : centre du meuble dans src/piece/objets.txt (position
+#   de départ de la scène, pas sa place réelle dans la cuisine) ;
+# - reception, comptoir et plonge : choisies dans la pièce de 445 x 160 cm, hors des
+#   meubles de objets.txt. Ni leur place ni celle du passage vers la salle n'ont été
+#   relevées (docs/PIECE.md, « non mesuré »).
+# Le résultat des croisements est donc provisoire, et le programme le dit (ToutMesure).
 
-propre  reception      ?  ?  non
-propre  refrigerateur  ?  ?  non
-propre  table_cuisine  ?  ?  non
-propre  comptoir       ?  ?  non
+propre  reception     -200  -60  non
+propre  refrigerateur  190   50  non
+propre  table_cuisine  -60  -45  non
+propre  comptoir       120    0  non
 
-sale    comptoir       ?  ?  non
-sale    plonge         ?  ?  non
+sale    comptoir       120    0  non
+sale    plonge         215  -30  non

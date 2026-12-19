@@ -38,6 +38,16 @@ clang++ -std=c++17 -Wall -Wextra test_circuits.cpp -o test_circuits && ./test_ci
 
 Il doit afficher `38 verifications, 0 echec(s)`.
 
+## Positions de substitution (19 décembre 2026)
+
+`circuits.txt` contient maintenant des positions de **substitution**, marquées `non` : ce ne sont pas des mesures. Le réfrigérateur et la table de cuisine reprennent le centre de leur meuble dans `src/piece/objets.txt` ; la réception, le comptoir et la plonge sont placés dans la pièce de 445 x 160 cm, hors des meubles. Avec ces positions, la recherche trouve un croisement :
+
+```
+propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+```
+
+C'est l'hypothèse de `docs/PIECE.md` (le comptoir est dans les deux circuits) ; le résultat reste provisoire tant que les positions ne sont pas mesurées.
+
 ## À venir
 
-Mesurer les positions des postes à la cantine, puis tracer les deux circuits et leurs croisements dans la pièce.
+Mesurer au ruban les positions des postes et passer `mesure` à `oui`, puis tracer les deux circuits et leurs croisements dans la pièce.
