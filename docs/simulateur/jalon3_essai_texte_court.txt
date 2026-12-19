@@ -1,0 +1,16 @@
+[2026-12-19 22:25:03.793] [INF] [default] [main.cpp:295 in nkmain] -> [VR20] Piece 5.40 x 1.60 x 3.39 m (cotes fournies)
+[2026-12-19 22:25:03.794] [INF] [default] [main.cpp:308 in nkmain] -> [VR20] 5 meuble(s) lus dans C:/Users/Lenovo/vr-cantine/src/piece/objets.txt
+[2026-12-19 22:25:03.794] [INF] [default] [main.cpp:311 in nkmain] -> [VR20]   table_restaurant : 1.38 x 0.59 x 0.74 m (cotes mesurees) en x=1.40 z=-0.45
+[2026-12-19 22:25:03.794] [INF] [default] [main.cpp:311 in nkmain] -> [VR20]   table_cuisine : 2.47 x 0.60 x 0.90 m (cotes mesurees) en x=-0.60 z=-0.45
+[2026-12-19 22:25:03.795] [INF] [default] [main.cpp:311 in nkmain] -> [VR20]   congelateur : 1.30 x 0.80 x 0.76 m (cotes mesurees) en x=-1.50 z=0.38
+[2026-12-19 22:25:03.795] [INF] [default] [main.cpp:311 in nkmain] -> [VR20]   refrigerateur : 0.48 x 0.48 x 1.41 m (cotes mesurees) en x=1.90 z=0.50
+[2026-12-19 22:25:03.795] [INF] [default] [main.cpp:311 in nkmain] -> [VR20]   etagere : 1.38 x 0.60 x 0.90 m (cotes mesurees) en x=0.30 z=0.48
+[2026-12-19 22:25:03.795] [INF] [default] [main.cpp:332 in nkmain] -> [VR20] Panneau : 4 ligne(s), 53 caractere(s) dans C:/Users/Lenovo/vr-cantine/src/piece/panneau.txt
+[2026-12-19 22:25:03.795] [INF] [default] [main.cpp:338 in nkmain] -> [VR20] Deplacement : TELEPORTATION (clic gauche) avec fondu
+[2026-12-19 22:25:04.472] [INF] [default] [main.cpp:395 in nkmain] -> [VR20] Son : source au four en x=-0.60 y=1.00 z=-0.45 m, distance min 1.0 m, max 20 m
+[2026-12-19 22:25:05.208] [INF] [default] [main.cpp:1074 in nkmain] -> [VR20] Panneau : densite 9.9 pixels par degre (639 pixels sur 64.3 degres), place la plus lointaine a 2.86 m
+[2026-12-19 22:25:05.208] [INF] [default] [main.cpp:1076 in nkmain] -> [VR20] Panneau : lettre de 100.3 mm (20 pixels demandent 100.3 mm, la regle distance/57 demande 50.1 mm), soit 20.0 pixels a cette place : LISIBLE
+[2026-12-19 22:25:05.208] [INF] [default] [main.cpp:1082 in nkmain] -> [VR20] Panneau : 1.28 x 0.62 m, 205 pave(s), centre en x=0.00 y=1.70 z=-0.78
+[2026-12-19 22:25:05.208] [INF] [default] [main.cpp:1102 in nkmain] -> [VR20] Son : auditeur en x=0.00 y=1.70 z=0.00 m (tete 0.00 0.00 + decalage 0.00 0.00), source a 1.03 m, gain attendu 0.975, occlusion 0/3
+[2026-12-19 22:25:58.345] [INF] [default] [main.cpp:1102 in nkmain] -> [VR20] Son : auditeur en x=0.00 y=1.70 z=0.78 m (tete 0.00 0.78 + decalage 0.00 0.00), source a 1.54 m, gain attendu 0.649, occlusion 0/3
+[2026-12-19 22:26:08.400] [INF] [default] [main.cpp:1432 in nkmain] -> [VR20] Temps d'image sur 1880 images : intervalle mediane 33.326 moyenne 31.645 max 50.107 min 16.176 ms | travail mediane 33.125 moyenne 31.407 max 49.941 min 15.954 ms

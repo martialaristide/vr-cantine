@@ -57,3 +57,12 @@ Proposition d'Aristide, à relire par Patrick.
 - **Limite :** l'effet sur le son se juge à l'oreille, et n'a été essayé par personne d'autre que nous.
 - **Conséquence :** le moteur audio reçoit l'occlusion à chaque image, et le journal du programme écrit chaque changement de palier.
 
+
+## Ajout du 19 décembre à la décision 4 : essai du panneau
+
+Aristide a essayé le panneau dans le simulateur.
+
+- **Premier texte** (lignes jusqu'à 28 caractères, panneau de 2,65 x 0,47 m) : depuis le bout de la pièce, on ne lit que le début ou la fin de chaque ligne. Le panneau est plus large que le champ de vision (64 degrés), et la pièce ne fait que 1,60 m de profondeur : de face, il faudrait plus de 2,1 m de recul, alors que le mur d'en face est à 1,58 m au plus.
+- **Correction :** des lignes de 14 caractères au plus (4 lignes, 53 caractères), soit un panneau de 1,28 x 0,62 m. La taille de lettre, elle, ne change pas (100,3 mm). La règle qu'on en retient : la largeur du texte doit rester sous le champ de vision à la plus grande distance de face, et le texte ne se règle plus à l'œil.
+- **Résultat :** depuis le fond de la pièce (z = 0,80 et 0,78 m, à 1,58 m du panneau), Aristide lit les quatre lignes en entier : « Clics souris : droit : saisir, R : tourner, gauche : aller ».
+- **Ce qui reste non essayé :** la lecture depuis la place la plus lointaine (2,86 m, de biais, depuis un coin) ; la lecture par la personne servie ; un casque réel (la densité de 9,9 pixels par degré est celle de la fenêtre du simulateur).

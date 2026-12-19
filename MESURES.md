@@ -129,3 +129,17 @@ Le son : le journal donne la distance tête - source et le gain attendu par notr
 - Avec les touches ZQSD, la tête est sortie de la pièce (z jusqu'à -2,96 et x jusqu'à 4,54, pour une pièce de x ±2,70 et z ±0,80) : le déplacement libre du simulateur ne s'arrête pas aux murs. Seule la téléportation en tient compte.
 
 La densité de 9,9 pixels par degré est celle de la fenêtre du simulateur, pas celle d'un casque. Nous ne savons pas quelle part du temps d'image vient du panneau : non mesuré.
+
+### Correctif du texte du panneau (19 décembre 2026, 22 h 16 à 22 h 25)
+
+| grandeur | valeur | origine |
+|---|---|---|
+| texte | 4 lignes, 53 caractères, 14 caractères au plus par ligne | `src/piece/panneau.txt` |
+| panneau | 1,28 x 0,62 m, 205 pavés, centre en x = 0,00, y = 1,70, z = -0,78 m | construit par le programme |
+| position de lecture | z = 0,80 m puis z = 0,78 m (deux essais), à environ 1,58 m du panneau, de face | journal du programme |
+| largeur angulaire du panneau à cette distance | environ 44 degrés | calculée à partir de la largeur et de la distance, non mesurée à l'écran |
+| pixels par lettre à cette distance | environ 36 | calculé, proportionnel à l'inverse de la distance (20,0 pixels à 2,86 m) |
+| son à cette position | distance à la source 1,54 et 1,55 m, gain attendu 0,649 et 0,643, occlusion 0/3 | calculé par le programme |
+| ce que Martial lit | « Clics : souris », « droit : saisir », « R : tourner », « gauche : aller » | observation de Martial, texte recopié de mémoire |
+
+Journal brut : `docs/simulateur/jalon3_essai_texte_court.txt` (dernier essai). La lecture à 2,86 m, de biais, n'a pas été essayée.
