@@ -1,0 +1,6 @@
+# Le texte du panneau, lu au lancement. Une ligne du fichier = une ligne du panneau.
+# Quatre lignes au plus, quarante caracteres par ligne, cent caracteres en tout.
+# Le programme passe tout en majuscules sans accent (une enseigne) et calcule la taille des lettres.
+Saisir : clic droit maintenu
+Tourner : touche R
+Aller : clic gauche sur le sol

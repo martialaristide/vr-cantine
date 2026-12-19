@@ -17,3 +17,6 @@
 - Les circuits (`src/interaction/circuits.h`, `circuits.txt`) et leurs tests (16 décembre 2026) ont été écrits par Patrick avec l'aide de Claude (Anthropic). L'ordre des postes dans `circuits.txt` est une hypothèse ; aucune position n'y est inventée.
 - La mise en forme du journal de Patrick (semaine 3, 19 décembre 2026) a été rédigée avec l'aide de Claude (Anthropic), à partir des faits donnés par Patrick.
 - Le choix des positions de substitution de `src/interaction/circuits.txt` (19 décembre 2026) a été fait par Patrick avec l'aide de Claude (Anthropic). Ce ne sont pas des mesures.
+- Le code du jalon 3 côté interface (`src/interface/panneau.h`, `src/interface/son.h`, `src/interface/test_interface.cpp`, `src/piece/panneau.txt`) et les décisions 4 et 5 de `DECISIONS.md` (14 décembre 2026) ont été rédigés avec l'aide de Claude (Anthropic), à partir du sujet VR-20, des formules du cours et des en-têtes du kit R3D 1.1.0.
+- Le son prévu pour le four sera synthétique : produit par le programme, sans fichier ni enregistrement. Un enregistrement de la vraie cantine reste une extension possible.
+- La police 5 x 7 cases du panneau a été écrite à la main avec l'aide de Claude et contrôlée par un test qui compare les pavés aux cases de chaque lettre.

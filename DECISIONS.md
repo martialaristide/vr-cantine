@@ -31,3 +31,29 @@ Validée par Patrick le 13 décembre 2026, avec la limite écrite plus bas : le 
 - **Raison :** avec l'option A, l'image bouge sans que le corps bouge, et les démarrages et arrêts sont des accélérations que l'œil voit ; le tableau de risque du cours classe l'accélération et la rotation parmi les mouvements les plus risqués. À 2,5 m/s, on traverse la pièce en moins de 2 secondes. Avec l'option B, aucune image ne glisse. La personne servie est la plus exposée, puisqu'elle n'a jamais porté de casque.
 - **Limite :** ce choix s'appuie sur le cours, pas sur une mesure de confort. Il n'a été essayé sur aucune personne. Il sera vérifié à l'essai de la personne servie.
 - **Conséquence :** la téléportation est refusée dans un meuble, à moins de 20 cm d'un mur, ou pendant qu'on tient un meuble.
+
+## Décision 4 : où poser le panneau de consignes et comment le tailler (14 décembre 2026)
+
+Proposition d'Aristide, à relire par Patrick.
+
+- **Problème :** dire à la personne servie quoi faire (saisir, tourner, aller) avec un texte qu'elle peut lire, dans une zone de 4,45 m sur 1,60 m, alors qu'elle n'a jamais mis de casque.
+- **Option A :** un panneau ancré au corps : il suit la position de la tête, pas son orientation, comme une ceinture d'outils.
+- **Option B :** un panneau ancré au monde, dans la scène, sur le mur du fond (en z = -0,78 m), centré à 1,70 m de hauteur.
+- **Choix :** option B.
+- **Raison :** la consigne décrit le lieu, et le cours réserve l'ancrage au monde aux informations du lieu. La zone ne fait que 1,60 m de large : un panneau posé à 1,5 m devant la personne, dans la direction de son regard, serait derrière un mur dès qu'elle regarde de côté. Le simulateur donne la tête et la main, pas le corps : un ancrage au corps aurait dû deviner une orientation qu'on ne mesure pas. Et dans la scène plutôt qu'en couche : un panneau accroché à un mur doit être caché par ce qui passe devant lui et ne plus être vu hors de la pièce, ce qu'une couche, toujours devant, ne sait pas faire.
+- **La taille n'est pas choisie à l'œil :** la lettre doit couvrir 20 pixels de la place de lecture la plus lointaine, avec la densité réelle de l'œil lue au lancement ; le programme calcule `2 d tan(A / 2)` avec `A = 20 / densité` et garde la plus grande des deux valeurs, celle-ci et `d / 57`. Les chiffres obtenus sont dans `MESURES.md`.
+- **Limites :** le panneau ne se lit que si l'on regarde le mur du fond ; vu de dos ou à moins de 50 cm, le programme le dit à l'écran. La police est de 5 x 7 cases, en majuscules sans accent. Ce choix n'a été essayé sur aucune personne : il sera vérifié à l'essai de la personne servie. Le casque réel n'a pas été testé, seulement le simulateur.
+- **Conséquence :** le texte se modifie dans `src/piece/panneau.txt` sans recompiler, avec quatre lignes et cent caractères au plus.
+
+## Décision 5 : un rayon ou trois pour l'occlusion du son (14 décembre 2026)
+
+Proposition d'Aristide, à relire par Patrick.
+
+- **Problème :** décider quand un meuble cache la source sonore, et de combien baisser le son.
+- **Option A :** un seul rayon de l'auditeur à la source : le son est caché ou il ne l'est pas.
+- **Option B :** trois rayons (vers la source, puis décalés de 30 cm en x et en z) : l'occlusion vaut le nombre de rayons bloqués divisé par trois.
+- **Choix :** option B.
+- **Raison :** avec un rayon, le son saute dès que la tête passe le bord d'un meuble, et c'est faux : une partie du son contourne le bord. Avec trois rayons, la transition se fait en quatre paliers (0, un tiers, deux tiers, un), ce qui n'est pas continu mais acceptable. Seuls les meubles cachent la source ; les murs de la pièce ne comptent pas.
+- **Limite :** l'effet sur le son se juge à l'oreille, et n'a été essayé par personne d'autre que nous.
+- **Conséquence :** le moteur audio reçoit l'occlusion à chaque image, et le journal du programme écrit chaque changement de palier.
+
