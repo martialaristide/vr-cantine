@@ -15,3 +15,4 @@
 - La réinstallation de Jenga et de Nkentseu sur la machine de Patrick, la compilation, le lancement de la mesure du temps d'image et la rédaction des ajouts à `MESURES.md` et au journal de Patrick (13 décembre 2026) ont été faits avec l'aide de Claude (Anthropic). Les valeurs sont celles que le programme a écrites sur la machine de Patrick.
 - Le classement des croisements entre deux segments (`src/interaction/croisements.h`) et ses tests (14 décembre 2026) ont été écrits par Patrick avec l'aide de Claude (Anthropic), selon la décision 2.
 - Les circuits (`src/interaction/circuits.h`, `circuits.txt`) et leurs tests (16 décembre 2026) ont été écrits par Patrick avec l'aide de Claude (Anthropic). L'ordre des postes dans `circuits.txt` est une hypothèse ; aucune position n'y est inventée.
+- La mise en forme du journal de Patrick (semaine 3, 19 décembre 2026) a été rédigée avec l'aide de Claude (Anthropic), à partir des faits donnés par Patrick.
