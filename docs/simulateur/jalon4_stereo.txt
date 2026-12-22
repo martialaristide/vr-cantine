@@ -1,0 +1,279 @@
+jalon 4 : cout de la stereo (simulateur NKXR, fenetre du simulateur)
+date : 2026-12-22 04:44
+scene : piece 540 x 160 x 339 cm, 5 meubles, panneau, son ; tete figee NK_XR_SIM_POSE=0,0,0,1.6,0.78
+vue moniteur : un oeil en plein ecran (NK_XR_SPECTATOR=1) ; 1500 images, 120 d'echauffement ecartees
+ordre des essais : 2 yeux, 1 oeil, 2, 1, 2, 1
+
+essai VR20_NB_YEUX=2
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.327 moyenne 33.546 max 51.945 min 16.345 ms | travail mediane 33.110 moyenne 33.174 max 50.041 min 14.275 ms
+
+essai VR20_NB_YEUX=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.668 moyenne 17.546 max 34.037 min 7.986 ms | travail mediane 16.492 moyenne 17.313 max 33.257 min 7.821 ms
+
+essai VR20_NB_YEUX=2
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.335 moyenne 35.152 max 52.090 min 26.118 ms | travail mediane 33.119 moyenne 34.833 max 50.243 min 25.943 ms
+
+essai VR20_NB_YEUX=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.666 moyenne 18.053 max 33.771 min 7.526 ms | travail mediane 16.484 moyenne 17.844 max 33.353 min 7.358 ms
+
+essai VR20_NB_YEUX=2
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.341 moyenne 36.155 max 57.426 min 24.469 ms | travail mediane 33.108 moyenne 35.795 max 57.186 min 24.299 ms
+
+essai VR20_NB_YEUX=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.669 moyenne 18.585 max 35.505 min 6.508 ms | travail mediane 16.482 moyenne 18.331 max 34.045 min 6.274 ms
+
+=== serie 2 : vsync de la fenetre coupee (VR20_VSYNC=0), 3000 images par essai
+date : 2026-12-22 04:50
+memes conditions que la serie 1 (scene, tete figee, vue moniteur un oeil), ordre : 2, 1, 2, 1, 2, 1
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 33.336 moyenne 36.031 max 58.074 min 25.101 ms | travail mediane 33.130 moyenne 35.764 max 57.818 min 24.939 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 16.674 moyenne 18.915 max 42.126 min 6.894 ms | travail mediane 16.475 moyenne 18.650 max 34.884 min 5.958 ms
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 33.355 moyenne 38.137 max 60.597 min 22.729 ms | travail mediane 33.161 moyenne 37.907 max 60.280 min 22.564 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 16.677 moyenne 19.714 max 75.994 min 6.101 ms | travail mediane 16.478 moyenne 19.456 max 43.532 min 5.797 ms
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 33.367 moyenne 39.283 max 58.734 min 24.791 ms | travail mediane 33.179 moyenne 39.062 max 58.451 min 24.566 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 16.679 moyenne 20.107 max 39.268 min 7.391 ms | travail mediane 16.505 moyenne 19.924 max 38.588 min 7.224 ms
+
+=== serie 3 : decoupage de l'image (avant Present / Present et EndFrame), 1500 images par essai
+date : 2026-12-22 05:03
+essais avec attente GPU (VR20_ATTENTE_GPU=1) : 2, 1, 2, 1, 2, 1 yeux ; puis sans attente GPU : 2, 1 yeux
+
+essai VR20_NB_YEUX=2 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.337 moyenne 36.058 max 59.183 min 24.137 ms | travail mediane 33.143 moyenne 35.837 max 58.916 min 23.978 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 2.638 moyenne 3.320 max 14.113 min 2.123 ms | Present et EndFrame mediane 30.651 moyenne 32.515 max 56.666 min 18.701 ms
+
+essai VR20_NB_YEUX=1 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.671 moyenne 18.766 max 34.517 min 8.278 ms | travail mediane 16.477 moyenne 18.536 max 33.706 min 8.110 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 1.341 moyenne 1.742 max 7.063 min 1.132 ms | Present et EndFrame mediane 15.185 moyenne 16.793 max 32.557 min 4.662 ms
+
+essai VR20_NB_YEUX=2 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.354 moyenne 37.749 max 56.415 min 25.718 ms | travail mediane 33.157 moyenne 37.519 max 56.145 min 25.555 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 2.742 moyenne 3.481 max 15.432 min 2.111 ms | Present et EndFrame mediane 30.752 moyenne 34.036 max 52.804 min 17.746 ms
+
+essai VR20_NB_YEUX=1 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.674 moyenne 19.406 max 40.724 min 8.828 ms | travail mediane 16.493 moyenne 19.191 max 40.383 min 8.605 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 1.291 moyenne 1.555 max 10.916 min 1.124 ms | Present et EndFrame mediane 15.232 moyenne 17.635 max 39.136 min 5.511 ms
+
+essai VR20_NB_YEUX=2 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.362 moyenne 38.570 max 59.186 min 23.873 ms | travail mediane 33.158 moyenne 38.316 max 58.912 min 23.710 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 3.142 moyenne 3.626 max 13.050 min 2.124 ms | Present et EndFrame mediane 30.648 moyenne 34.688 max 55.498 min 18.856 ms
+
+essai VR20_NB_YEUX=1 VR20_ATTENTE_GPU=1
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.673 moyenne 19.563 max 39.067 min 9.630 ms | travail mediane 16.490 moyenne 19.360 max 38.695 min 9.451 ms
+[VR20] Decoupage (attente GPU OUI) : avant Present mediane 1.276 moyenne 1.610 max 11.169 min 1.124 ms | Present et EndFrame mediane 15.233 moyenne 17.748 max 37.366 min 5.196 ms
+
+essai VR20_NB_YEUX=2 VR20_ATTENTE_GPU=0
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 33.376 moyenne 39.174 max 61.356 min 21.936 ms | travail mediane 33.173 moyenne 38.934 max 61.148 min 21.779 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.987 moyenne 3.550 max 13.395 min 2.089 ms | Present et EndFrame mediane 30.829 moyenne 35.382 max 58.862 min 18.089 ms
+
+essai VR20_NB_YEUX=1 VR20_ATTENTE_GPU=0
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1380 images : intervalle mediane 16.681 moyenne 19.961 max 40.983 min 7.693 ms | travail mediane 16.484 moyenne 19.660 max 40.677 min 7.518 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 1.382 moyenne 1.835 max 10.664 min 1.107 ms | Present et EndFrame mediane 15.231 moyenne 17.823 max 39.229 min 4.818 ms
+
+=== serie 4 : vsync du peripherique coupee (VR20_VSYNC=0 agit sur le contexte DirectX 11), 3000 images par essai
+date : 2026-12-22 05:15
+memes conditions ; ordre : 2, 1, 2, 1, 2, 1 yeux ; sans attente GPU
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 33.769 moyenne 35.832 max 52.491 min 24.584 ms | travail mediane 33.416 moyenne 35.548 max 52.081 min 24.413 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.747 moyenne 3.435 max 15.610 min 2.104 ms | Present et EndFrame mediane 30.896 moyenne 32.111 max 49.909 min 16.640 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 18.969 moyenne 19.095 max 35.002 min 5.618 ms | travail mediane 18.781 moyenne 18.912 max 34.640 min 5.447 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 1.227 moyenne 1.366 max 9.043 min 1.110 ms | Present et EndFrame mediane 17.424 moyenne 17.545 max 33.360 min 2.342 ms
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 37.464 moyenne 38.369 max 53.330 min 28.040 ms | travail mediane 37.208 moyenne 38.126 max 53.074 min 27.874 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.666 moyenne 3.346 max 15.117 min 2.081 ms | Present et EndFrame mediane 34.076 moyenne 34.778 max 50.280 min 18.361 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 19.475 moyenne 19.743 max 32.517 min 9.869 ms | travail mediane 19.248 moyenne 19.505 max 32.169 min 9.703 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 1.384 moyenne 1.737 max 11.680 min 1.104 ms | Present et EndFrame mediane 17.708 moyenne 17.766 max 30.673 min 5.481 ms
+
+essai VR20_NB_YEUX=2 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 37.612 moyenne 39.902 max 66.681 min 28.320 ms | travail mediane 37.422 moyenne 39.690 max 66.519 min 28.150 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.441 moyenne 2.937 max 11.896 min 2.087 ms | Present et EndFrame mediane 35.109 moyenne 36.752 max 63.601 min 20.265 ms
+
+essai VR20_NB_YEUX=1 VR20_VSYNC=0 (peripherique)
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 2880 images : intervalle mediane 19.901 moyenne 20.356 max 37.633 min 5.806 ms | travail mediane 19.690 moyenne 20.126 max 37.337 min 5.637 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 1.324 moyenne 1.676 max 9.834 min 1.113 ms | Present et EndFrame mediane 18.264 moyenne 18.449 max 36.124 min 2.882 ms
+
+=== serie 5 : optimisation = profil de rendu VR dans le simulateur (VR20_PROFIL_VR=1), 2 yeux, vsync du peripherique coupee, 2000 images
+date : 2026-12-22 05:29
+avant = profil simulateur (defaut) ; apres = VR20_PROFIL_VR=1 ; ordre : avant, apres, avant, apres, avant, apres
+
+essai VR20_PROFIL_VR=0 (2 yeux)
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 35.441 moyenne 36.689 max 49.954 min 28.304 ms | travail mediane 35.109 moyenne 36.424 max 49.793 min 28.116 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.936 moyenne 3.612 max 14.670 min 2.086 ms | Present et EndFrame mediane 31.369 moyenne 32.810 max 47.585 min 18.325 ms
+
+essai VR20_PROFIL_VR=1 (2 yeux)
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 36.554 moyenne 39.915 max 57.261 min 26.156 ms | travail mediane 36.349 moyenne 39.701 max 56.992 min 25.988 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.506 moyenne 3.099 max 11.691 min 2.238 ms | Present et EndFrame mediane 33.569 moyenne 36.600 max 53.376 min 19.560 ms
+
+essai VR20_PROFIL_VR=0 (2 yeux)
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 37.510 moyenne 38.928 max 53.020 min 29.988 ms | travail mediane 37.293 moyenne 38.669 max 52.683 min 29.813 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.937 moyenne 3.479 max 28.397 min 2.080 ms | Present et EndFrame mediane 34.503 moyenne 35.188 max 47.800 min 13.778 ms
+
+essai VR20_PROFIL_VR=1 (2 yeux)
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 38.212 moyenne 41.442 max 59.421 min 22.907 ms | travail mediane 37.999 moyenne 41.224 max 59.133 min 22.728 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.512 moyenne 3.088 max 19.297 min 2.233 ms | Present et EndFrame mediane 35.344 moyenne 38.134 max 56.770 min 12.814 ms
+
+essai VR20_PROFIL_VR=0 (2 yeux)
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 37.840 moyenne 39.975 max 54.168 min 29.817 ms | travail mediane 37.499 moyenne 39.713 max 53.802 min 29.643 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.974 moyenne 3.606 max 13.319 min 2.080 ms | Present et EndFrame mediane 35.086 moyenne 36.106 max 49.714 min 20.019 ms
+
+essai VR20_PROFIL_VR=1 (2 yeux)
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran
+[VR20] Temps d'image sur 1880 images : intervalle mediane 46.185 moyenne 42.876 max 63.665 min 23.024 ms | travail mediane 45.944 moyenne 42.658 max 63.500 min 22.853 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.636 moyenne 3.457 max 16.375 min 2.252 ms | Present et EndFrame mediane 41.988 moyenne 39.199 max 60.344 min 17.879 ms
+
+=== serie 6 : coupe un element a la fois, 2 yeux, vsync du peripherique coupee, 1000 images par essai
+date : 2026-12-22 05:46
+A = profil simulateur ; B = profil VR ; C = B sans TAA ; D = B sans ombres ; E = B sans TAA ni ombres
+ordre en miroir : A B C D E E D C B A
+
+condition A : VR20_PROFIL_VR=0 
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.373 moyenne 34.128 max 48.555 min 22.301 ms | travail mediane 33.165 moyenne 33.880 max 48.294 min 22.134 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.585 moyenne 3.406 max 10.301 min 2.094 ms | Present et EndFrame mediane 30.705 moyenne 30.471 max 45.785 min 18.864 ms
+
+condition B : VR20_PROFIL_VR=1 
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.488 moyenne 36.794 max 57.732 min 23.272 ms | travail mediane 33.260 moyenne 36.592 max 57.499 min 23.107 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.513 moyenne 2.946 max 8.387 min 2.247 ms | Present et EndFrame mediane 30.766 moyenne 33.644 max 55.052 min 18.143 ms
+
+condition C : VR20_PROFIL_VR=1 NK_XR_TAA=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.080 moyenne 30.850 max 41.733 min 16.847 ms | travail mediane 32.819 moyenne 30.623 max 41.462 min 16.673 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.368 moyenne 2.940 max 12.870 min 1.909 ms | Present et EndFrame mediane 29.106 moyenne 27.681 max 38.861 min 11.920 ms
+
+condition D : VR20_PROFIL_VR=1 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.240 moyenne 30.128 max 39.985 min 16.605 ms | travail mediane 33.041 moyenne 29.953 max 39.799 min 16.423 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.484 moyenne 2.821 max 11.874 min 2.230 ms | Present et EndFrame mediane 29.816 moyenne 27.130 max 37.411 min 11.268 ms
+
+condition E : VR20_PROFIL_VR=1 NK_XR_TAA=0 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 23.001 moyenne 23.711 max 38.483 min 11.523 ms | travail mediane 22.799 moyenne 23.482 max 38.256 min 11.358 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.190 moyenne 2.819 max 9.498 min 1.905 ms | Present et EndFrame mediane 20.276 moyenne 20.661 max 36.166 min 4.912 ms
+
+condition E : VR20_PROFIL_VR=1 NK_XR_TAA=0 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 23.102 moyenne 24.073 max 36.197 min 11.865 ms | travail mediane 22.928 moyenne 23.873 max 35.919 min 11.696 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.169 moyenne 2.571 max 15.621 min 1.913 ms | Present et EndFrame mediane 20.546 moyenne 21.300 max 33.692 min 7.680 ms
+
+condition D : VR20_PROFIL_VR=1 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.254 moyenne 30.925 max 42.166 min 11.803 ms | travail mediane 32.945 moyenne 30.667 max 41.887 min 11.636 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.813 moyenne 3.775 max 14.963 min 2.245 ms | Present et EndFrame mediane 28.511 moyenne 26.891 max 38.677 min 6.312 ms
+
+condition C : VR20_PROFIL_VR=1 NK_XR_TAA=0
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.283 moyenne 32.969 max 49.204 min 20.506 ms | travail mediane 33.075 moyenne 32.770 max 48.955 min 20.215 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.192 moyenne 2.653 max 13.714 min 1.905 ms | Present et EndFrame mediane 30.759 moyenne 30.115 max 46.207 min 15.399 ms
+
+condition B : VR20_PROFIL_VR=1 
+[VR20] Profil de rendu des yeux : VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)
+[VR20] Temps d'image sur 880 images : intervalle mediane 36.226 moyenne 39.692 max 59.766 min 23.406 ms | travail mediane 35.998 moyenne 39.405 max 57.983 min 23.238 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 3.871 moyenne 4.252 max 16.444 min 2.256 ms | Present et EndFrame mediane 32.331 moyenne 35.150 max 54.922 min 17.992 ms
+
+condition A : VR20_PROFIL_VR=0 
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 37.513 moyenne 38.923 max 51.975 min 30.766 ms | travail mediane 37.308 moyenne 38.694 max 51.702 min 30.563 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.555 moyenne 3.234 max 13.501 min 2.099 ms | Present et EndFrame mediane 34.712 moyenne 35.458 max 49.505 min 20.541 ms
+
+=== serie 7 : ombres coupees seules, profil simulateur conserve (F = VR20_PROFIL_VR=0 NK_XR_SHADOW=0), 2 yeux, 1000 images
+date : 2026-12-22 06:00
+A = profil simulateur ; F = A sans ombres ; ordre en miroir : A F F A
+
+condition A : VR20_PROFIL_VR=0 
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.412 moyenne 35.397 max 52.412 min 24.935 ms | travail mediane 33.229 moyenne 35.173 max 49.986 min 24.763 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.328 moyenne 2.791 max 14.339 min 2.090 ms | Present et EndFrame mediane 30.936 moyenne 32.380 max 47.811 min 18.775 ms
+
+condition F : VR20_PROFIL_VR=0 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 29.111 moyenne 27.440 max 36.934 min 17.066 ms | travail mediane 28.818 moyenne 27.088 max 36.627 min 16.422 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.605 moyenne 3.449 max 14.330 min 2.070 ms | Present et EndFrame mediane 25.019 moyenne 23.638 max 34.190 min 8.232 ms
+
+condition F : VR20_PROFIL_VR=0 NK_XR_SHADOW=0
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 29.186 moyenne 27.907 max 36.654 min 18.664 ms | travail mediane 29.002 moyenne 27.699 max 36.391 min 18.447 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.315 moyenne 2.877 max 11.844 min 2.075 ms | Present et EndFrame mediane 26.678 moyenne 24.820 max 33.847 min 10.404 ms
+
+condition A : VR20_PROFIL_VR=0 
+[VR20] Profil de rendu des yeux : simulateur (configuration ForGame du kit)
+[VR20] Temps d'image sur 880 images : intervalle mediane 36.730 moyenne 37.288 max 50.525 min 27.412 ms | travail mediane 36.359 moyenne 37.030 max 50.147 min 27.234 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.866 moyenne 3.375 max 13.457 min 2.090 ms | Present et EndFrame mediane 32.312 moyenne 33.653 max 47.993 min 20.560 ms
+
+=== serie 8 : verification apres changement du defaut des ombres, 2 yeux, vsync du peripherique coupee, 1000 images
+date : 2026-12-22 06:05
+apres = nouveau defaut (ombres coupees) ; avant = NK_XR_SHADOW=1 ; ordre en miroir : apres, avant, avant, apres
+
+apres : 
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Temps d'image sur 880 images : intervalle mediane 29.027 moyenne 27.081 max 34.375 min 17.862 ms | travail mediane 28.705 moyenne 26.868 max 34.105 min 17.689 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.323 moyenne 2.902 max 15.418 min 2.096 ms | Present et EndFrame mediane 25.627 moyenne 23.964 max 31.948 min 10.741 ms
+
+avant : NK_XR_SHADOW=1
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Temps d'image sur 880 images : intervalle mediane 34.610 moyenne 36.350 max 54.595 min 22.874 ms | travail mediane 34.381 moyenne 36.103 max 54.310 min 22.710 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.610 moyenne 3.292 max 11.476 min 2.106 ms | Present et EndFrame mediane 31.264 moyenne 32.808 max 51.683 min 17.565 ms
+
+avant : NK_XR_SHADOW=1
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Temps d'image sur 880 images : intervalle mediane 36.543 moyenne 37.268 max 50.062 min 30.841 ms | travail mediane 36.325 moyenne 37.048 max 49.896 min 30.670 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.420 moyenne 2.968 max 11.069 min 2.103 ms | Present et EndFrame mediane 33.003 moyenne 34.079 max 47.321 min 21.486 ms
+
+apres : 
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Temps d'image sur 880 images : intervalle mediane 29.280 moyenne 28.764 max 39.082 min 16.536 ms | travail mediane 29.100 moyenne 28.584 max 38.795 min 16.373 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 2.288 moyenne 2.548 max 10.381 min 2.080 ms | Present et EndFrame mediane 26.818 moyenne 26.034 max 36.661 min 11.756 ms
+

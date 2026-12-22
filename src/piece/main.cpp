@@ -522,6 +522,15 @@ int nkmain(const NkEntryState &state) {
 				else if (strcmp(apiEnv, "dx11") == 0) forced = NkGraphicsApi::NK_GFX_API_DX11;
 				else if (strcmp(apiEnv, "opengl") == 0) forced = NkGraphicsApi::NK_GFX_API_OPENGL;
 			}
+			// jalon 4 : VR20_VSYNC=0 coupe la vsync du PERIPHERIQUE (swapchain de la fenetre), pour mesurer
+			// le cout reel d'une image sans l'arrondi a la periode d'affichage.
+			if (EnvU64("VR20_VSYNC", 1u) == 0u) {
+				devInfo.context.dx11.vsync = false;
+				devInfo.context.dx11.allowTearing = true;
+				devInfo.context.dx12.vsync = false;
+				devInfo.context.vulkan.vsync = false;
+				fprintf(stderr, "[VR20] vsync du peripherique coupee (VR20_VSYNC=0)\n");
+			}
 			if (forced != NkGraphicsApi::NK_GFX_API_NONE) {
 				devInfo.api = forced;
 				if (devInfo.context.api == NkGraphicsApi::NK_GFX_API_NONE) {
@@ -557,7 +566,9 @@ int nkmain(const NkEntryState &state) {
 	cfgMain.Enable(NK_SS_OFFSCREEN);
 	// Casque lié : c'est xrWaitFrame qui cadence (72 Hz Quest 2) — la vsync
 	// fenêtre à 60 Hz créerait un double-métronome et du judder dans le casque.
-	if (xrBound) {
+	// jalon 4 : VR20_VSYNC=0 coupe la vsync de la fenetre du simulateur, pour mesurer le cout reel
+	// d'une image sans l'arrondi a la periode d'affichage (1 par defaut : comportement inchange).
+	if (xrBound || EnvU64("VR20_VSYNC", 1u) == 0u) {
 		cfgMain.vsync = false;
 	}
 	NkRenderer *rMain = NkRenderer::Create(device, cfgMain);
@@ -655,6 +666,9 @@ int nkmain(const NkEntryState &state) {
 	}
 
 	// Cibles d'œil + un renderer 3D complet par œil (mode partagé).
+	logger.Infof("[VR20] Profil de rendu des yeux : %s\n",
+				 (xrBound || EnvU64("VR20_PROFIL_VR", 0u) != 0u) ? "VR (SSAO et bloom coupes, ombres 1024 x 2 cascades)"
+				                                                  : "simulateur (configuration ForGame du kit)");
 	NkOffscreenTarget *eyeTargets[nkxr::NK_XR_EYE_COUNT] = { nullptr, nullptr };
 	NkRenderer *rEye[nkxr::NK_XR_EYE_COUNT] = { nullptr, nullptr };
 	nkxr::NkXrSwapchain *eyeSwapchains[nkxr::NK_XR_EYE_COUNT] = { nullptr, nullptr };
@@ -682,7 +696,9 @@ int nkmain(const NkEntryState &state) {
 		cfgEye.Disable(NK_SS_TEXT);
 		cfgEye.Disable(NK_SS_OVERLAY);
 		cfgEye.Enable(NK_SS_OFFSCREEN);
-		if (xrBound) {
+		// jalon 4 : VR20_PROFIL_VR=1 applique aussi dans le simulateur les reglages de rendu des yeux prevus
+		// pour le casque (SSAO et bloom coupes, ombres 1024 sur 2 cascades, FXAA). Sans la variable : inchange.
+		if (xrBound || EnvU64("VR20_PROFIL_VR", 0u) != 0u) {
 			// VR : le SSAO (effet écran) scintille en TACHES NOIRES sur les
 			// modèles sous les micro-mouvements permanents de la tête —
 			// constaté par Rihen dans le casque. Coupé par défaut en VR
@@ -818,12 +834,20 @@ int nkmain(const NkEntryState &state) {
 	NkChrono frameLimiter;
 	// NK_XR_SHADOW=0 coupe les ombres de la scène : le plus gros poste de
 	// coût GPU — l'interrupteur du test de cadence.
-	const bool xrShadowOn = (EnvU64("NK_XR_SHADOW", 1) != 0);
+	// jalon 4 : ombres coupees par defaut dans le simulateur (mesure : -8 ms par image a deux yeux, aucun pixel
+	// different sur deux vues, voir MESURES.md). Casque lie : ombres gardees. NK_XR_SHADOW=1 les remet.
+	const bool xrShadowOn = (EnvU64("NK_XR_SHADOW", xrBound ? 1 : 0) != 0);
 	// Vue moniteur : NK_XR_SPECTATOR=1 remplit la fenêtre avec l'œil gauche
 	// (ce que voit le porteur) au lieu du côte à côte. Défaut = spectateur dès
 	// qu'un vrai casque est lié : la fenêtre PC n'est alors plus un outil de
 	// mise au point mais l'écran que REGARDE quelqu'un d'autre.
 	const bool spectatorView = (EnvU64("NK_XR_SPECTATOR", xrBound ? 1 : 0) != 0);
+	// jalon 4 : VR20_NB_YEUX=1 ne rend que l'oeil gauche, pour mesurer le cout de la stereo
+	// (2 par defaut). A utiliser avec NK_XR_SPECTATOR=1 : l'image de l'oeil droit n'est alors plus
+	// ni rendue ni affichee.
+	const uint32 yeuxRendus = (EnvU64("VR20_NB_YEUX", 2u) == 1u) ? 1u : uint32(nkxr::NK_XR_EYE_COUNT);
+	logger.Infof("[VR20] Mesure : %u oeil(s) rendu(s), vue moniteur : %s, ombres : %s\n", yeuxRendus,
+				 spectatorView ? "un oeil en plein ecran" : "cote a cote", xrShadowOn ? "oui" : "non");
 	// Locomotion au stick : un DÉCALAGE DE MONDE, jamais une écriture des
 	// poses — le tracking reste la vérité, on déplace la scène sous lui.
 	NkVec3f worldOffset(0.f, 0.f, 0.f);
@@ -836,6 +860,11 @@ int nkmain(const NkEntryState &state) {
 	constexpr uint64 kWarmupFrames = 120u;
 	static double intervalSamples[kSampleMax];
 	static double workSamples[kSampleMax];
+	static double avantPresentSamples[kSampleMax]; // jalon 4 : de BeginFrame a juste avant Present
+	static double presentSamples[kSampleMax];      // jalon 4 : Present + EndFrame de la fenetre
+	// jalon 4 : VR20_ATTENTE_GPU=1 attend la fin du GPU avant Present : le temps "avant Present" est alors
+	// le cout complet de l'image (CPU + GPU), sans l'attente de la fenetre.
+	const bool attenteGpu = (EnvU64("VR20_ATTENTE_GPU", 0u) != 0u);
 	uint32 sampleCount = 0;
 	NkChrono intervalChrono;
 	NkChrono workChrono;
@@ -915,6 +944,8 @@ int nkmain(const NkEntryState &state) {
 		++frameIdx;
 		const double intervalMs = 1000.0 * intervalChrono.Reset().seconds;
 		workChrono.Reset();
+		double avantPresentMs = -1.0;
+		double presentMs = -1.0;
 
 		xrSession->SyncActions();
 		nkxr::NkXrActionStateBool selectState;
@@ -1127,7 +1158,7 @@ int nkmain(const NkEntryState &state) {
 		if (frameState.shouldRender && haveViews && rMain->BeginFrame()) {
 			NkICommandBuffer *cmd = rMain->GetCmd();
 
-			for (uint32 e = 0; e < nkxr::NK_XR_EYE_COUNT; ++e) {
+			for (uint32 e = 0; e < yeuxRendus; ++e) {
 				uint32 imageIndex = 0;
 				eyeSwapchains[e]->AcquireImage(imageIndex);
 
@@ -1322,8 +1353,13 @@ int nkmain(const NkEntryState &state) {
 				overlay->EndOverlay();
 			}
 
+			if (attenteGpu) {
+				device->WaitIdle();
+			}
+			avantPresentMs = 1000.0 * workChrono.Elapsed().seconds;
 			rMain->Present();
 			rMain->EndFrame();
+			presentMs = 1000.0 * workChrono.Elapsed().seconds - avantPresentMs;
 
 			// Casque : remettre nos deux yeux au compositeur — copie vers les
 			// images du runtime + couche de projection au EndFrame session.
@@ -1365,6 +1401,8 @@ int nkmain(const NkEntryState &state) {
 		if (frameIdx > kWarmupFrames && sampleCount < kSampleMax) {
 			intervalSamples[sampleCount] = intervalMs;
 			workSamples[sampleCount] = workMs;
+			avantPresentSamples[sampleCount] = avantPresentMs;
+			presentSamples[sampleCount] = presentMs;
 			++sampleCount;
 		}
 
@@ -1433,6 +1471,12 @@ int nkmain(const NkEntryState &state) {
 					 "travail mediane %.3f moyenne %.3f max %.3f min %.3f ms\n",
 					 sampleCount, interval.median, interval.mean, interval.maxValue, interval.minValue, work.median,
 					 work.mean, work.maxValue, work.minValue);
+		const TimeStats avantPresent = ComputeStats(avantPresentSamples, sampleCount);
+		const TimeStats present = ComputeStats(presentSamples, sampleCount);
+		logger.Infof("[VR20] Decoupage (attente GPU %s) : avant Present mediane %.3f moyenne %.3f max %.3f min %.3f ms | "
+					 "Present et EndFrame mediane %.3f moyenne %.3f max %.3f min %.3f ms\n",
+					 attenteGpu ? "OUI" : "non", avantPresent.median, avantPresent.mean, avantPresent.maxValue,
+					 avantPresent.minValue, present.median, present.mean, present.maxValue, present.minValue);
 		FILE *report = fopen("temps_image.txt", "w");
 		if (report != nullptr) {
 			fprintf(report, "VR-20 temps d'image (simulateur NKXR)\n");

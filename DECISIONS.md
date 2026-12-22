@@ -66,3 +66,13 @@ Aristide a essayé le panneau dans le simulateur.
 - **Correction :** des lignes de 14 caractères au plus (4 lignes, 53 caractères), soit un panneau de 1,28 x 0,62 m. La taille de lettre, elle, ne change pas (100,3 mm). La règle qu'on en retient : la largeur du texte doit rester sous le champ de vision à la plus grande distance de face, et le texte ne se règle plus à l'œil.
 - **Résultat :** depuis le fond de la pièce (z = 0,80 et 0,78 m, à 1,58 m du panneau), Aristide lit les quatre lignes en entier : « Clics souris : droit : saisir, R : tourner, gauche : aller ».
 - **Ce qui reste non essayé :** la lecture depuis la place la plus lointaine (2,86 m, de biais, depuis un coin) ; la lecture par la personne servie ; un casque réel (la densité de 9,9 pixels par degré est celle de la fenêtre du simulateur).
+
+## Décision 6 : ombres coupées par défaut dans le simulateur (jalon 4, 22 décembre 2026)
+
+**Contexte.** À deux yeux, une image dure environ 37 ms dans le simulateur (le second œil coûte presque autant que le premier, voir MESURES.md, jalon 4). Les ombres du soleil sont le poste que la coupure fait le plus baisser.
+
+**Choix.** `NK_XR_SHADOW` vaut 0 par défaut dans le simulateur et 1 quand un casque réel est lié. `NK_XR_SHADOW=1` remet les ombres dans le simulateur.
+
+**Raisons.** Gain mesuré : environ 8,9 ms de moins par image à deux yeux (36,8 à 27,9 ms en moyenne). Aucun pixel ne change sur deux vues (face au panneau et vue A). Le panneau reste lisible, même hauteur de lettre.
+
+**Risques et à revoir.** Seules deux vues ont été comparées, sans meuble en main ni vue du sol près d'un meuble ; les ombres peuvent aider à placer un meuble au sol. À revérifier lors de l'essai par la personne servie. Non essayé dans un casque réel. Patrick doit relire cette décision et dire s'il veut les ombres pour l'essai final.

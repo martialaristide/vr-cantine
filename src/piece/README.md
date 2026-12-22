@@ -49,3 +49,15 @@ Le bloc d'envoi des images à un vrai casque (`SubmitEyes`) est désactivé derr
 ## Régler l'écart entre les yeux
 
 La variable `NK_XR_SIM_IPD` (en mètres) règle l'écart interpupillaire du simulateur. Exemple : `NK_XR_SIM_IPD=0.064` pour 64 mm. Sans elle, le simulateur utilise sa valeur par défaut. Les essais sont dans `docs/simulateur/` (20 mm et 120 mm).
+
+## Réglages de mesure (jalon 4)
+
+Variables d'environnement lues par `main.cpp`, toutes sans effet sur le comportement habituel quand elles ne sont pas définies :
+
+- `VR20_NB_YEUX=1` : ne rend que l'œil gauche (2 par défaut). À utiliser avec `NK_XR_SPECTATOR=1`.
+- `VR20_VSYNC=0` : coupe la vsync du périphérique graphique et de la fenêtre (1 par défaut).
+- `VR20_ATTENTE_GPU=1` : attend le GPU avant `Present`, pour le découpage de l'image (0 par défaut). `WaitIdle` s'est montré sans effet à cet endroit.
+- `VR20_PROFIL_VR=1` : applique dans le simulateur les réglages de rendu des yeux prévus pour le casque (0 par défaut). N'a pas accéléré l'image.
+- `NK_XR_SHADOW` : ombres du soleil ; **0 par défaut dans le simulateur** depuis le jalon 4 (décision 6), 1 avec un casque lié.
+
+Le journal écrit les lignes `Mesure`, `Temps d'image` et `Decoupage` ; `docs/simulateur/jalon4_stereo.txt` garde les sorties des 8 séries.

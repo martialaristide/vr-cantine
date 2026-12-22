@@ -161,3 +161,40 @@ La hauteur calculée vaut 100,4 mm divisés par la distance, convertis en degré
 - Vue de biais (56 degrés par rapport à la normale du mur), la lettre ne mesure plus que 6 à 10 pixels de large contre 24 de face. Le calcul ne porte que sur la hauteur : il ne dit rien de cette perte de largeur.
 - La pose du coin est à 2,82 m du centre du panneau, pas à 2,86 m, la place de référence du programme.
 - Non fait : lecture de ces captures par une personne, essai dans un casque réel. Ces pixels sont ceux de la fenêtre du simulateur.
+
+## Jalon 4 : coût de la stéréo et une optimisation (22 décembre 2026)
+
+**Conditions.** Simulateur NKXR, kit R3D 1.1.0, DirectX 11 (`VR20_API=dx11`), pièce 540 x 160 x 339 cm, 5 meubles, panneau et son. Tête figée par `NK_XR_SIM_POSE=0,0,0,1.6,0.78` (face au panneau) : la scène est la même à chaque image. Vue moniteur en un œil plein écran (`NK_XR_SPECTATOR=1`) pour que l'affichage coûte pareil à un œil et à deux. Les 120 premières images sont écartées. Les essais sont alternés (ou en miroir) pour que la dérive de la machine touche les conditions de la même façon. Carte graphique de la machine : non relevée. Tout est dans `docs/simulateur/jalon4_stereo.txt` (8 séries, sorties brutes du programme). Les réglages ajoutés pour mesurer sont décrits dans `src/piece/README.md`.
+
+### 1. Coût de la stéréo
+
+Avec la vsync de la fenêtre active, les médianes tombent sur des multiples de la période d'un écran à 60 Hz : 16,67 ms à un œil et 33,33 ms à deux yeux (série 1, 1380 images, moyennes 17,5 / 18,1 / 18,6 ms à un œil et 33,5 / 35,2 / 36,2 ms à deux yeux). Deux yeux ne tiennent donc plus les 60 images par seconde. La coupure de la vsync du périphérique (`VR20_VSYNC=0`) lève cet arrondi (série 4, 2880 images, trois essais alternés) :
+
+| | essai 1 | essai 2 | essai 3 |
+|---|---|---|---|
+| 1 œil, médiane (moyenne) | 18,97 (19,10) | 19,48 (19,74) | 19,90 (20,36) |
+| 2 yeux, médiane (moyenne) | 33,77 (35,83) | 37,46 (38,37) | 37,61 (39,90) |
+| écart des médianes appariées | +14,8 | +18,0 | +17,7 |
+
+Le second œil coûte donc presque autant que le premier : 15 à 18 ms de plus par image. Découpage (séries 3 et 4) : l'enregistrement des commandes avant `Present` passe d'environ 1,3 ms (1 œil) à 2,4 à 3,1 ms (2 yeux). Presque tout le reste est dans `Present` et `EndFrame` : 17,4 à 18,3 ms à un œil, 30,9 à 35,1 ms à deux yeux (vsync coupée).
+
+Non expliqué : la dérive des mesures vers le haut au fil d'une série (de 2 à 5 ms en moyenne) ; le retour de médianes à 33,3 ms dans les conditions A à D de la série 6 malgré la vsync coupée ; la part du GPU dans `Present` et `EndFrame`, faute de chronomètre GPU.
+
+### 2. Une optimisation, mesurée avant et après
+
+Hypothèse 1 (écartée) : le simulateur utilise la configuration de rendu « jeu » du kit, plus lourde que le profil prévu pour le casque (SSAO et bloom coupés, ombres 1024 sur 2 cascades). Série 5 (3 paires) : le profil VR n'a pas accéléré l'image (médianes +1,1 / +0,7 / +8,3 ms, moyennes +3,2 / +2,5 / +2,9 ms) et il change 50,9 % des pixels de l'image (rendu plat, sans assombrissements doux). Abandonné.
+
+Recherche par coupure (série 6, ordre en miroir, moyennes des deux essais) : profil simulateur 36,5 ms ; profil VR 38,2 ms ; profil VR sans TAA 31,9 ms ; profil VR sans ombres 30,5 ms ; profil VR sans TAA ni ombres 23,9 ms. Les médianes de ces conditions sont presque toutes collées à 33,3 ms et ne permettent pas de les classer.
+
+Optimisation retenue : **couper les ombres dans le simulateur** en gardant le reste du profil (série 7, ordre A F F A). Sans ombres, les moyennes sont de 27,4 et 27,9 ms, contre 35,4 et 37,3 ms avec. Sur la vue de face et sur la vue A (depuis le bout gauche), l'image est **identique pixel pour pixel** avec et sans ombres (0,00 % de pixels différents, écart maximal 0). Le panneau garde sa hauteur de lettre : 34 pixels.
+
+Vérification après le changement du défaut dans le code (série 8, ordre en miroir, 880 images) :
+
+| | essai 1 | essai 2 |
+|---|---|---|
+| avant (`NK_XR_SHADOW=1`), médiane (moyenne) | 34,61 (36,35) ms | 36,54 (37,27) ms |
+| après (nouveau défaut), médiane (moyenne) | 29,03 (27,08) ms | 29,28 (28,76) ms |
+
+Gain : 8,9 ms sur la moyenne (36,8 à 27,9 ms, soit −24 %), 6,4 ms sur la médiane (−18 %). En images par seconde, calculées à partir des moyennes : environ 27 avant, 36 après. Cela reste loin de 60 images par seconde (16,7 ms).
+
+**Limites.** Deux vues seulement ont été comparées : pas de meuble en main, pas de vue du sol près d'un meuble. Je n'ai pas vérifié pourquoi couper les ombres ne change aucun pixel. Casque réel : non essayé (les ombres sont gardées quand un casque est lié). Les temps valent pour la fenêtre du simulateur de cette machine.
