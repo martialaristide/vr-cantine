@@ -61,3 +61,5 @@ Variables d'environnement lues par `main.cpp`, toutes sans effet sur le comporte
 - `NK_XR_SHADOW` : ombres du soleil ; **0 par défaut dans le simulateur** depuis le jalon 4 (décision 6), 1 avec un casque lié.
 
 Le journal écrit les lignes `Mesure`, `Temps d'image` et `Decoupage` ; `docs/simulateur/jalon4_stereo.txt` garde les sorties des 8 séries.
+
+Le journal écrit aussi la ligne `Repartition des intervalles` : le nombre d'images par tranche de 1 ms (par exemple `33:563` : 563 images entre 33 et 34 ms). Elle montre si les images se regroupent sur une période d'écran (16,7 / 33,3 / 50 ms) ou si elles s'étalent.

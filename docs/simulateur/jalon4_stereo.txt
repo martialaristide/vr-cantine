@@ -277,3 +277,57 @@ apres :
 [VR20] Temps d'image sur 880 images : intervalle mediane 29.280 moyenne 28.764 max 39.082 min 16.536 ms | travail mediane 29.100 moyenne 28.584 max 38.795 min 16.373 ms
 [VR20] Decoupage (attente GPU non) : avant Present mediane 2.288 moyenne 2.548 max 10.381 min 2.080 ms | Present et EndFrame mediane 26.818 moyenne 26.034 max 36.661 min 11.756 ms
 
+=== serie 9 : derive et repartition des intervalles, 2 yeux, vsync du peripherique coupee, 1000 images par essai
+date : 2026-12-22 11:41
+6 essais de suite avec ombres (NK_XR_SHADOW=1), repos de 3 minutes, 1 essai avec ombres, puis 3 essais sans ombres (defaut)
+
+essai 1 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 22:4 23:35 24:13 25:2 26:1 27:2 28:8 29:47 31:45 32:133 33:563 34:21 35:1 36:1 37:1 40:2 45:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.292 moyenne 32.325 max 45.622 min 22.151 ms | travail mediane 33.078 moyenne 32.096 max 45.457 min 21.985 ms
+
+essai 2 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 23:1 24:9 28:1 29:9 30:1 31:2 32:54 33:731 34:26 35:4 36:3 37:18 38:5 41:1 42:11 43:3 45:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.338 moyenne 33.510 max 45.897 min 23.897 ms | travail mediane 33.161 moyenne 33.309 max 45.559 min 23.727 ms
+
+essai 3 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 24:2 25:1 27:1 28:1 29:2 31:6 32:60 33:630 34:85 35:15 36:2 37:34 38:3 39:4 40:1 42:15 43:14 44:3 45:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.349 moyenne 33.972 max 45.838 min 24.229 ms | travail mediane 33.155 moyenne 33.742 max 45.674 min 23.913 ms
+
+essai 4 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 24:1 25:1 28:7 29:3 30:4 31:9 32:45 33:470 34:117 35:52 36:19 37:62 38:13 39:6 40:4 41:2 42:27 43:29 44:8 51:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.395 moyenne 34.763 max 51.366 min 24.886 ms | travail mediane 33.206 moyenne 34.558 max 51.073 min 24.714 ms
+
+essai 5 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 28:20 29:6 30:4 31:23 32:40 33:313 34:113 35:96 36:41 37:80 38:43 39:12 40:2 41:1 42:21 43:32 44:23 45:10 
+[VR20] Temps d'image sur 880 images : intervalle mediane 34.328 moyenne 35.388 max 45.582 min 28.496 ms | travail mediane 34.052 moyenne 35.147 max 45.280 min 28.104 ms
+
+essai 6 : av (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 28:1 29:1 31:3 32:48 33:429 34:61 35:75 36:26 37:115 38:8 39:1 40:3 42:33 43:47 44:26 45:1 46:2 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.500 moyenne 35.531 max 46.420 min 28.540 ms | travail mediane 33.257 moyenne 35.315 max 46.077 min 28.371 ms
+
+essai 7 : av_apres_repos (NK_XR_SHADOW=1)
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 23:3 24:3 28:1 29:10 30:1 31:2 32:55 33:557 34:74 35:115 36:23 37:19 38:2 39:3 40:1 42:3 43:6 46:2 
+[VR20] Temps d'image sur 880 images : intervalle mediane 33.355 moyenne 33.897 max 46.312 min 23.433 ms | travail mediane 33.172 moyenne 33.680 max 46.144 min 23.264 ms
+
+essai 8 : ap ()
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 12:1 15:1 17:26 18:41 19:34 20:66 21:81 22:55 23:47 24:12 25:8 26:17 27:43 28:95 29:131 30:67 31:65 32:37 33:51 35:1 41:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 28.130 moyenne 26.249 max 41.235 min 12.042 ms | travail mediane 27.871 moyenne 26.050 max 40.987 min 11.879 ms
+
+essai 9 : ap ()
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 14:1 15:1 17:15 18:35 19:37 20:68 21:93 22:48 23:53 24:6 25:2 26:2 27:19 28:86 29:166 30:81 31:74 32:23 33:65 34:3 37:1 38:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 28.594 moyenne 26.571 max 38.684 min 14.020 ms | travail mediane 28.398 moyenne 26.354 max 38.413 min 13.823 ms
+
+essai 10 : ap ()
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 17:5 18:48 19:35 20:54 21:81 22:57 23:43 24:8 25:5 26:8 27:21 28:94 29:144 30:87 31:72 32:23 33:93 34:1 35:1 
+[VR20] Temps d'image sur 880 images : intervalle mediane 28.626 moyenne 26.891 max 35.674 min 17.173 ms | travail mediane 28.442 moyenne 26.651 max 35.345 min 16.936 ms
+

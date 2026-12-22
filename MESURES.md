@@ -198,3 +198,13 @@ Vérification après le changement du défaut dans le code (série 8, ordre en m
 Gain : 8,9 ms sur la moyenne (36,8 à 27,9 ms, soit −24 %), 6,4 ms sur la médiane (−18 %). En images par seconde, calculées à partir des moyennes : environ 27 avant, 36 après. Cela reste loin de 60 images par seconde (16,7 ms).
 
 **Limites.** Deux vues seulement ont été comparées : pas de meuble en main, pas de vue du sol près d'un meuble. Je n'ai pas vérifié pourquoi couper les ombres ne change aucun pixel. Casque réel : non essayé (les ombres sont gardées quand un casque est lié). Les temps valent pour la fenêtre du simulateur de cette machine.
+
+### 3. Dérive des mesures et images calées sur 33,3 ms (série 9, 22 décembre 2026)
+
+**Machine.** Intel HD Graphics 630 (carte intégrée au processeur), pilote 31.0.101.2140, ordinateur sur secteur. Plan d'énergie, température et fréquences : non mesurés.
+
+**Dérive.** Six essais de suite avec ombres (2 yeux, 880 images chacun) : moyennes 32,33 / 33,51 / 33,97 / 34,76 / 35,39 / 35,53 ms, soit +3,2 ms. Après 3 minutes de repos, l'essai suivant donne 33,90 ms : il redescend de 1,6 ms sans retrouver le premier. La machine ralentit donc quand elle tourne et récupère en partie au repos, ce qui est compatible avec une limite de chaleur ou de puissance (hypothèse, non vérifiée). Le niveau de départ varie aussi d'une séance à l'autre : 32,33 ms au premier essai de la série 9, contre 36,35 et 37,27 ms dans la série 8 plus tôt dans la journée : non expliqué.
+
+**Images calées.** La répartition des intervalles par tranche de 1 ms (ligne `Repartition des intervalles` du journal) montre que, avec les ombres, 313 à 731 images sur 880 (36 % à 83 % selon l'essai) tombent dans la seule tranche de 33 ms, soit deux périodes d'un écran à 60 Hz. Sans les ombres, seules 51 à 93 images (6 % à 11 %) y tombent, et les images se répartissent en deux groupes, de 17 à 23 ms et de 27 à 33 ms. La médiane de 33,3 ms vient donc d'un groupe d'images calé sur l'écran, et non du coût réel : elle ne le mesure pas. La vsync du périphérique est bien coupée (à un œil, des images à 19 ms ne sont pas rallongées à 33,3 ms), mais le mécanisme exact de ce regroupement n'est pas élucidé. Pour comparer des coûts, il faut regarder les moyennes, pas les médianes.
+
+**Gain des ombres revu.** Avec ombres : 34,2 ms (moyenne des moyennes de 7 essais). Sans ombres : 26,6 ms (3 essais, moyennes 26,25 / 26,57 / 26,89). Écart : 7,6 ms (−22 %), cohérent avec les 8,9 ms (−24 %) de la série 8. Les essais sans ombres sont venus après les essais avec ombres, sur une machine plus chaude : la dérive jouait contre le gain, qui n'en est donc pas un effet.

@@ -1465,6 +1465,27 @@ int nkmain(const NkEntryState &state) {
 
 	// ── 6 bis) Rapport du temps d'image ───────────────────────────────────────
 	if (sampleCount > 0u) {
+		// jalon 4 : repartition des intervalles par tranche de 1 ms (avant le tri de ComputeStats), pour voir si les
+		// images se regroupent sur 16,7 / 33,3 / 50 ms (image calee sur l'ecran) ou s'etalent.
+		{
+			uint32 tranches[81] = {};
+			for (uint32 i = 0; i < sampleCount; ++i) {
+				uint32 t = uint32(intervalSamples[i]);
+				if (t > 80u) {
+					t = 80u;
+				}
+				++tranches[t];
+			}
+			char ligneTranches[1024];
+			size_t ecrit = 0;
+			ligneTranches[0] = 0;
+			for (uint32 t = 0; t <= 80u && ecrit + 24u < sizeof(ligneTranches); ++t) {
+				if (tranches[t] != 0u) {
+					ecrit += size_t(snprintf(ligneTranches + ecrit, sizeof(ligneTranches) - ecrit, "%u:%u ", t, tranches[t]));
+				}
+			}
+			logger.Infof("[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : %s\n", ligneTranches);
+		}
 		const TimeStats interval = ComputeStats(intervalSamples, sampleCount);
 		const TimeStats work = ComputeStats(workSamples, sampleCount);
 		logger.Infof("[VR20] Temps d'image sur %u images : intervalle mediane %.3f moyenne %.3f max %.3f min %.3f ms | "
