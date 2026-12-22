@@ -143,3 +143,21 @@ La densité de 9,9 pixels par degré est celle de la fenêtre du simulateur, pas
 | ce que Martial lit | « Clics : souris », « droit : saisir », « R : tourner », « gauche : aller » | observation de Martial, texte recopié de mémoire |
 
 Journal brut : `docs/simulateur/jalon3_essai_texte_court.txt` (dernier essai). La lecture à 2,86 m, de biais, n'a pas été essayée.
+
+## Jalon 4 : hauteur des lettres du panneau mesurée à l'écran (22 décembre 2026)
+
+Suite de la remarque du jalon 3 : confirmer par une mesure à l'écran le calcul de la hauteur des lettres. Deux captures du simulateur (image 200, tête figée par `NK_XR_SIM_POSE`, œil gauche, 639 x 712 pixels), puis `docs/simulateur/mesure_lettre.py` compte les pixels : une lettre est une composante connexe plus claire que le fond, et la hauteur est le 90e centile des hauteurs dans chaque tranche du panneau. Incertitude : environ 1 à 2 pixels, les bords des lettres étant adoucis par le filtrage de l'image.
+
+| pose (x, y, z en m, cap) | distance au centre du panneau | hauteur calculée | hauteur mesurée (gauche / centre / droite) | largeur mesurée d'une lettre |
+|---|---|---|---|---|
+| 0 ; 1,6 ; 0,78 ; face au panneau | 1,56 m | environ 36 px | 34 / 34 / 34 px | 24 px |
+| -2,35 ; 1,6 ; 0,78 ; cap -56,4 degrés | 2,82 m | environ 20 px | 23 / 20 / 18 px | 10 / 8 / 6 px |
+
+La hauteur calculée vaut 100,4 mm divisés par la distance, convertis en degrés, fois 9,9 pixels par degré. Captures : `docs/simulateur/jalon4_panneau_1m58_{L,R}.png` et `docs/simulateur/jalon4_panneau_coin_{L,R}.png`.
+
+- Au centre du panneau, vu du coin, la mesure (20 px) confirme le calcul (20 px).
+- De face à 1,56 m, la mesure (34 px) est plus petite que le calcul (environ 36 px) : écart d'environ 6 %, **non expliqué**.
+- Du coin, la lettre perd de la hauteur du côté éloigné du panneau : 18 px à droite, sous les 20 px visés. Le calcul est fait pour une distance, pas pour toute la largeur du panneau.
+- Vue de biais (56 degrés par rapport à la normale du mur), la lettre ne mesure plus que 6 à 10 pixels de large contre 24 de face. Le calcul ne porte que sur la hauteur : il ne dit rien de cette perte de largeur.
+- La pose du coin est à 2,82 m du centre du panneau, pas à 2,86 m, la place de référence du programme.
+- Non fait : lecture de ces captures par une personne, essai dans un casque réel. Ces pixels sont ceux de la fenêtre du simulateur.
