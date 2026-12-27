@@ -48,6 +48,29 @@ propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
 
 C'est l'hypothèse de `docs/PIECE.md` (le comptoir est dans les deux circuits) ; le résultat reste provisoire tant que les positions ne sont pas mesurées.
 
+## L'annonce du premier croisement sur le panneau (jalon 4)
+
+`annonce.h` écrit le texte du panneau à partir du résultat de `TrouverCroisements` : au plus quatre lignes de 18 caractères, en majuscules et sans accent, que la police du panneau (`src/interface/panneau.h`) sait dessiner. Avec les positions de substitution de `circuits.txt`, le panneau dit :
+
+```
+CROISEMENT 1/1
+POSTE COMMUN
+A COMPTOIR
+POSITIONS ESTIMEES
+```
+
+La première ligne donne le rang du croisement annoncé et leur nombre, la deuxième son type (décision 2), la troisième le poste où il a lieu (« VERS » le poste le plus proche pour un croisement franc). La dernière ligne reste tant qu'une position n'est pas mesurée. Sans croisement : `AUCUN CROISEMENT` ; avec une position `? ?` : `POSTES NON PLACES`. 18 caractères donnent un panneau d'environ 1,65 m, moins que les 1,97 m que couvre le champ de 64 degrés à 1,58 m du mur (14 caractères = 1,28 m, MESURES.md, jalon 3).
+
+Le poste de cuisine s'appelle maintenant `PosteCuisine` : `panneau.h` a déjà un `vr20::Poste` (la place du visiteur), et `main.cpp` inclut les deux.
+
+`test_annonce.cpp` vérifie les cinq types, le cas sans croisement, la position manquante, un nom trop long, que chaque caractère existe dans la police du panneau, et le vrai `circuits.txt` :
+
+```bash
+clang++ -std=c++17 -Wall -Wextra test_annonce.cpp -o test_annonce && ./test_annonce
+```
+
+Il doit afficher `47 verifications, 0 echec(s)`.
+
 ## À venir
 
 Mesurer au ruban les positions des postes et passer `mesure` à `oui`, puis tracer les deux circuits et leurs croisements dans la pièce.

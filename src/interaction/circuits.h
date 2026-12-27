@@ -31,7 +31,9 @@ namespace vr20 {
 
 constexpr int kMaxPostes = 32;
 
-struct Poste {
+// Un poste de la cuisine (nommé PosteCuisine depuis le jalon 4 : panneau.h a
+// déjà un vr20::Poste, la place du visiteur devant le panneau).
+struct PosteCuisine {
 	char nom[32];
 	PointCm p;
 	bool place;  // faux : position « ? ? », non mesurée
@@ -39,7 +41,7 @@ struct Poste {
 };
 
 struct Circuit {
-	Poste postes[kMaxPostes];
+	PosteCuisine postes[kMaxPostes];
 	int n;
 };
 
@@ -96,7 +98,7 @@ inline bool LireCircuits(const char *texte, Circuit &propre, Circuit &sale, char
 			Erreur(erreur, tailleErreur, ligne, "il faut 5 colonnes : circuit poste x_cm y_cm mesure");
 			return false;
 		}
-		if (std::strlen(nom) >= sizeof(Poste::nom)) {
+		if (std::strlen(nom) >= sizeof(PosteCuisine::nom)) {
 			Erreur(erreur, tailleErreur, ligne, "nom de poste trop long (31 caractères au plus)");
 			return false;
 		}
@@ -113,7 +115,7 @@ inline bool LireCircuits(const char *texte, Circuit &propre, Circuit &sale, char
 			Erreur(erreur, tailleErreur, ligne, "trop de postes dans ce circuit");
 			return false;
 		}
-		Poste p;
+		PosteCuisine p;
 		std::memset(&p, 0, sizeof(p));
 		std::snprintf(p.nom, sizeof(p.nom), "%s", nom);
 		if (std::strcmp(mesure, "oui") == 0)
@@ -143,7 +145,7 @@ inline bool LireCircuits(const char *texte, Circuit &propre, Circuit &sale, char
 		// Un poste partagé par les deux circuits : même position des deux côtés.
 		const Circuit &autre = (c == &propre) ? sale : propre;
 		for (int i = 0; i < autre.n; ++i) {
-			const Poste &q = autre.postes[i];
+			const PosteCuisine &q = autre.postes[i];
 			if (std::strcmp(q.nom, p.nom) == 0 &&
 			    (q.place != p.place || (p.place && !Egaux(q.p, p.p)))) {
 				Erreur(erreur, tailleErreur, ligne, "ce poste a une autre position dans l'autre circuit");
