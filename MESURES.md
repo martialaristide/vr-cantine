@@ -201,7 +201,7 @@ Gain : 8,9 ms sur la moyenne (36,8 à 27,9 ms, soit −24 %), 6,4 ms sur la méd
 
 ### 3. Dérive des mesures et images calées sur 33,3 ms (série 9, 22 décembre 2026)
 
-**Machine.** Intel HD Graphics 630 (carte intégrée au processeur), pilote 31.0.101.2140, ordinateur sur secteur. Plan d'énergie, température et fréquences : non mesurés.
+**Machine.** Intel HD Graphics 630 (carte intégrée au processeur), pilote 31.0.101.2140, ordinateur sur secteur. Plan d'énergie : « Utilisation normale » (mode équilibré, relevé avec `powercfg`). Température et fréquences : non mesurées.
 
 **Dérive.** Six essais de suite avec ombres (2 yeux, 880 images chacun) : moyennes 32,33 / 33,51 / 33,97 / 34,76 / 35,39 / 35,53 ms, soit +3,2 ms. Après 3 minutes de repos, l'essai suivant donne 33,90 ms : il redescend de 1,6 ms sans retrouver le premier. La machine ralentit donc quand elle tourne et récupère en partie au repos, ce qui est compatible avec une limite de chaleur ou de puissance (hypothèse, non vérifiée). Le niveau de départ varie aussi d'une séance à l'autre : 32,33 ms au premier essai de la série 9, contre 36,35 et 37,27 ms dans la série 8 plus tôt dans la journée : non expliqué.
 
