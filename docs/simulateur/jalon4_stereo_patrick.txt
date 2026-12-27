@@ -1,0 +1,118 @@
+VR-20, jalon 4 : cout de la stereo et gain des ombres sur la machine de Patrick (27 decembre 2026)
+machine : Intel Core i5-2450M, deux cartes graphiques (AMD Radeon HD 7400M Series, pilote 15.201.1151.1008 ; Intel HD Graphics 3000, pilote 9.17.10.4459) ; le journal du programme ne dit pas laquelle a servi
+programme : src/piece/main.cpp du commit e39b246 + annonce du croisement, compile dans l'espace Nkentseu (Jenga 2.12.1, clang de MSYS2 UCRT64), Release, DirectX 11
+scene : piece 540 x 160 x 339 cm, 5 meubles, panneau (annonce du croisement), son ; tete figee NK_XR_SIM_POSE=0,0,0,1.6,0.78 ; NK_XR_SPECTATOR=1 ; VR20_VSYNC=0
+420 images par essai, 120 d'echauffement ecartees, 300 mesurees ; lignes recopiees du journal du programme (logs/app.log, prefixe d'horodatage retire)
+la ligne Repartition s'arrete a la tranche 80 : 80 = 80 ms ou plus
+
+=== essai VR20_NB_YEUX=2  (14:41:26)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 176.869 moyenne 177.832 max 228.018 min 127.958 ms | travail mediane 176.016 moyenne 176.525 max 208.468 min 127.453 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 15.233 moyenne 18.868 max 46.381 min 9.183 ms | Present et EndFrame mediane 161.049 moyenne 157.654 max 196.541 min 112.753 ms
+=== essai VR20_NB_YEUX=1  (14:45:35)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 37:1 38:1 41:2 44:1 48:2 56:1 59:1 63:1 66:1 67:1 68:2 69:2 71:1 72:1 73:3 74:3 77:1 78:1 79:2 80:272 
+[VR20] Temps d'image sur 300 images : intervalle mediane 89.243 moyenne 92.103 max 194.738 min 37.229 ms | travail mediane 88.344 moyenne 90.396 max 187.675 min 36.494 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 8.718 moyenne 14.457 max 124.317 min 5.483 ms | Present et EndFrame mediane 79.303 moyenne 75.936 max 179.917 min 26.747 ms
+=== essai VR20_NB_YEUX=2  (14:49:37)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 177.122 moyenne 181.797 max 362.146 min 109.807 ms | travail mediane 176.240 moyenne 180.504 max 210.593 min 109.055 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 14.507 moyenne 15.646 max 46.778 min 8.420 ms | Present et EndFrame mediane 161.881 moyenne 164.855 max 201.291 min 67.335 ms
+=== essai VR20_NB_YEUX=1  (14:53:51)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 45:1 54:1 68:1 70:1 80:296 
+[VR20] Temps d'image sur 300 images : intervalle mediane 89.219 moyenne 90.521 max 318.773 min 45.303 ms | travail mediane 88.365 moyenne 88.324 max 131.315 min 44.567 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 8.112 moyenne 11.659 max 69.152 min 6.030 ms | Present et EndFrame mediane 80.165 moyenne 76.661 max 101.755 min 37.350 ms
+=== essai VR20_NB_YEUX=2  (14:57:22)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 177.671 moyenne 185.070 max 212.573 min 175.392 ms | travail mediane 176.896 moyenne 184.347 max 211.703 min 174.465 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 11.959 moyenne 13.651 max 44.490 min 8.513 ms | Present et EndFrame mediane 165.086 moyenne 170.692 max 200.660 min 131.357 ms
+=== essai VR20_NB_YEUX=1  (15:01:43)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 1 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 53:1 56:1 75:1 79:1 80:296 
+[VR20] Temps d'image sur 300 images : intervalle mediane 89.217 moyenne 89.228 max 145.411 min 53.569 ms | travail mediane 88.338 moyenne 88.159 max 124.961 min 52.732 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 8.063 moyenne 8.835 max 38.601 min 4.720 ms | Present et EndFrame mediane 80.264 moyenne 79.321 max 114.906 min 45.123 ms
+=== essai 2 yeux, NK_XR_SHADOW=1 (avant)  (15:04:25)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 258.265 moyenne 272.807 max 312.123 min 229.227 ms | travail mediane 257.306 moyenne 271.843 max 311.519 min 228.416 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 11.552 moyenne 12.847 max 37.086 min 8.524 ms | Present et EndFrame mediane 246.517 moyenne 258.993 max 301.378 min 212.041 ms
+=== essai 2 yeux, defaut sans ombres (apres)  (15:08:59)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 198.940 moyenne 194.924 max 212.303 min 175.760 ms | travail mediane 198.120 moyenne 194.119 max 211.760 min 175.189 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 10.633 moyenne 12.427 max 48.339 min 8.258 ms | Present et EndFrame mediane 187.457 moyenne 181.689 max 202.796 min 126.931 ms
+=== essai 2 yeux, defaut sans ombres (apres)  (15:12:52)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : non
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 202.703 moyenne 199.286 max 212.672 min 174.389 ms | travail mediane 202.080 moyenne 198.517 max 211.901 min 173.514 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 10.711 moyenne 11.408 max 35.474 min 8.579 ms | Present et EndFrame mediane 191.048 moyenne 187.105 max 201.949 min 140.411 ms
+=== essai 2 yeux, NK_XR_SHADOW=1 (avant)  (15:16:47)
+[VR20] Circuits : 4 poste(s) propres, 2 sale(s), POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)
+[VR20] Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun
+[VR20] Panneau, ligne 1 : CROISEMENT 1/1
+[VR20] Panneau, ligne 2 : POSTE COMMUN
+[VR20] Panneau, ligne 3 : A COMPTOIR
+[VR20] Panneau, ligne 4 : POSITIONS ESTIMEES
+[VR20] Mesure : 2 oeil(s) rendu(s), vue moniteur : un oeil en plein ecran, ombres : oui
+[VR20] Repartition des intervalles (tranche de 1 ms : nombre d'images) : 80:300 
+[VR20] Temps d'image sur 300 images : intervalle mediane 258.327 moyenne 270.999 max 311.637 min 253.585 ms | travail mediane 257.502 moyenne 270.223 max 311.026 min 252.740 ms
+[VR20] Decoupage (attente GPU non) : avant Present mediane 12.423 moyenne 14.650 max 58.101 min 8.524 ms | Present et EndFrame mediane 245.183 moyenne 255.569 max 300.460 min 198.157 ms
+FINI

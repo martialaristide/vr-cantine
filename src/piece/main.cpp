@@ -91,6 +91,7 @@
 #include "reamenagement.h"
 #include "panneau.h" // jalon 3 : le panneau lisible dans la scène
 #include "son.h"     // jalon 3 : le son placé (calculs purs)
+#include "annonce.h" // jalon 4 : le panneau annonce le premier croisement (inclut circuits.h et croisements.h)
 #include "NKAudio/NkAudio.h"
 
 #include <cstdlib>
@@ -331,6 +332,53 @@ int nkmain(const NkEntryState &state) {
 		else {
 			logger.Infof("[VR20] Panneau : %d ligne(s), %d caractere(s) dans %s%s\n", panneau.nLignes, car, panneauTxt,
 						 coupe ? " (TEXTE COUPE : 4 lignes de 40 et 100 caracteres au plus)" : "");
+		}
+	}
+	// Jalon 4 : les circuits (circuits.txt, dans le dossier des données) et l'annonce du premier
+	// croisement sur le panneau. VR20_PANNEAU=consignes garde le texte de panneau.txt.
+	char hudCroisement[200];
+	snprintf(hudCroisement, sizeof(hudCroisement), "croisements : circuits.txt non lu");
+	{
+		static vr20::Circuit propre, sale; // tableaux de postes : pas sur la pile
+		char circuitsTxt[512];
+		char erreurCircuits[160];
+		snprintf(circuitsTxt, sizeof(circuitsTxt), "%s/circuits.txt", donnees);
+		const char *panneauEnv = getenv("VR20_PANNEAU");
+		const bool garderConsignes = (panneauEnv != nullptr && strcmp(panneauEnv, "consignes") == 0);
+		bool circuitsLus = vr20::ChargerCircuits(circuitsTxt, propre, sale, erreurCircuits, (int)sizeof(erreurCircuits));
+		if (!circuitsLus) {
+			// Dans le dépôt, circuits.txt est dans src/interaction, à côté de src/piece.
+			snprintf(circuitsTxt, sizeof(circuitsTxt), "%s/../interaction/circuits.txt", donnees);
+			circuitsLus = vr20::ChargerCircuits(circuitsTxt, propre, sale, erreurCircuits, (int)sizeof(erreurCircuits));
+		}
+		if (!circuitsLus) {
+			logger.Warnf("[VR20] Circuits : %s non lu (%s) : le panneau garde ses consignes.\n", circuitsTxt, erreurCircuits);
+		}
+		else {
+			vr20::Croisement trouves[16];
+			const int n = vr20::TrouverCroisements(propre, sale, trouves, 16);
+			const bool mesure = vr20::ToutMesure(propre) && vr20::ToutMesure(sale);
+			logger.Infof("[VR20] Circuits : %d poste(s) propres, %d sale(s), %s\n", propre.n, sale.n,
+						 mesure ? "positions mesurees" : "POSITIONS DE SUBSTITUTION, PAS DES MESURES (resultat provisoire)");
+			if (n < 0) {
+				logger.Infof("[VR20] Croisements : non calcules, un poste n'a pas de position\n");
+				snprintf(hudCroisement, sizeof(hudCroisement), "croisements : non calcules (poste sans position)");
+			}
+			for (int i = 0; i < n && i < 16; ++i) {
+				char phrase[200];
+				vr20::DecrireCroisement(propre, sale, trouves[i], phrase, (int)sizeof(phrase));
+				logger.Infof("[VR20] Croisement %d/%d : %s\n", i + 1, n, phrase);
+				if (i == 0) snprintf(hudCroisement, sizeof(hudCroisement), "croisement 1/%d : %s%s", n, phrase, mesure ? "" : " (positions estimees)");
+			}
+			if (n == 0) snprintf(hudCroisement, sizeof(hudCroisement), "croisements : aucun%s", mesure ? "" : " (positions estimees)");
+			if (!garderConsignes) {
+				const vr20::Annonce annonce = vr20::AnnoncerCroisement(propre, sale, n, trouves[0]);
+				for (int i = 0; i < annonce.nLignes && i < vr20::kLignesMax; ++i)
+					snprintf(panneau.lignes[i], sizeof(panneau.lignes[i]), "%s", annonce.lignes[i]);
+				panneau.nLignes = annonce.nLignes;
+				for (int i = 0; i < panneau.nLignes; ++i)
+					logger.Infof("[VR20] Panneau, ligne %d : %s\n", i + 1, panneau.lignes[i]);
+			}
 		}
 	}
 	const char *deplacementEnv = getenv("VR20_DEPLACEMENT");
@@ -1350,6 +1398,9 @@ int nkmain(const NkEntryState &state) {
 							 sonDistCourante, vr20::GainInverse(sonDistCourante, sonSource.distMin, sonSource.distMax), sonB3Courant);
 					overlay->DrawText({ 12.f, 140.f }, hudSon);
 				}
+				// Jalon 4 : le premier croisement (le panneau l'annonce) et les consignes, qui ne sont plus sur le panneau.
+				overlay->DrawText({ 12.f, 160.f }, hudCroisement);
+				overlay->DrawText({ 12.f, 180.f }, "clic droit : saisir | R : tourner | clic gauche : aller");
 				overlay->EndOverlay();
 			}
 

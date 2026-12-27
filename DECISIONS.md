@@ -76,3 +76,11 @@ Aristide a essayé le panneau dans le simulateur.
 **Raisons.** Gain mesuré : environ 8,9 ms de moins par image à deux yeux (36,8 à 27,9 ms en moyenne). Aucun pixel ne change sur deux vues (face au panneau et vue A). Le panneau reste lisible, même hauteur de lettre.
 
 **Risques et à revoir.** Seules deux vues ont été comparées, sans meuble en main ni vue du sol près d'un meuble ; les ombres peuvent aider à placer un meuble au sol. À revérifier lors de l'essai par la personne servie. Non essayé dans un casque réel. Patrick doit relire cette décision et dire s'il veut les ombres pour l'essai final.
+
+## Relecture de la décision 6 par Patrick (27 décembre 2026)
+
+**Validée**, y compris pour l'essai final : les ombres restent coupées par défaut dans le simulateur.
+
+- J'ai refait la mesure sur ma machine (MESURES.md, jalon 4, machine de Patrick) : couper les ombres fait passer l'image à deux yeux de 271,9 à 197,1 ms en moyenne (−28 %). Le gain est du même ordre que chez Martial (−24 %) sur une machine très différente : il ne vient pas d'une seule carte graphique.
+- Martial n'a trouvé aucun pixel différent sur deux vues avec et sans ombres : ce qu'on perd à l'écran n'est pas encore visible, ce qu'on gagne en temps l'est.
+- **Condition pour l'essai final :** avant l'essai par la personne servie, comparer une capture avec un meuble en main près du sol, avec et sans ombres. Si l'ombre se voit et aide à poser le meuble, on fait l'essai avec `NK_XR_SHADOW=1` sur la machine de Martial (la plus rapide), et on le note ici.

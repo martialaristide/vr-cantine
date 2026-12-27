@@ -63,3 +63,18 @@ Variables d'environnement lues par `main.cpp`, toutes sans effet sur le comporte
 Le journal écrit les lignes `Mesure`, `Temps d'image` et `Decoupage` ; `docs/simulateur/jalon4_stereo.txt` garde les sorties des 8 séries.
 
 Le journal écrit aussi la ligne `Repartition des intervalles` : le nombre d'images par tranche de 1 ms (par exemple `33:563` : 563 images entre 33 et 34 ms). Elle montre si les images se regroupent sur une période d'écran (16,7 / 33,3 / 50 ms) ou si elles s'étalent.
+
+## Le panneau annonce le premier croisement (jalon 4)
+
+Au lancement, le programme lit les deux circuits dans `circuits.txt` : d'abord dans `VR20_DONNEES`, sinon dans `src/interaction/` (le dossier voisin dans le dépôt). Il cherche leurs croisements (`circuits.h`), les écrit tous dans le journal (`Croisement 1/1 : propre table_cuisine -> comptoir / sale comptoir -> plonge : poste commun`) et **remplace le texte du panneau par l'annonce du premier croisement** (`src/interaction/annonce.h`) :
+
+```
+CROISEMENT 1/1
+POSTE COMMUN
+A COMPTOIR
+POSITIONS ESTIMEES
+```
+
+La dernière ligne reste tant qu'une position de `circuits.txt` n'est pas mesurée. Les consignes (clic droit, R, clic gauche) passent dans le texte d'aide en haut de la fenêtre, avec la phrase complète du premier croisement. `VR20_PANNEAU=consignes` remet le texte de `panneau.txt` sur le panneau. Capture : `docs/simulateur/jalon4_panneau_croisement_L.png` (tête figée face au panneau, à environ 1,56 m) ; le panneau fait 1,61 x 0,61 m, lettre de 99,4 mm.
+
+Pour compiler dans l'espace Nkentseu, copier aussi `src/interaction/circuits.h`, `croisements.h`, `annonce.h` et `src/interface/panneau.h`, `son.h` à côté du `main.cpp`.

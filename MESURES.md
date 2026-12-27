@@ -208,3 +208,36 @@ Gain : 8,9 ms sur la moyenne (36,8 à 27,9 ms, soit −24 %), 6,4 ms sur la méd
 **Images calées.** La répartition des intervalles par tranche de 1 ms (ligne `Repartition des intervalles` du journal) montre que, avec les ombres, 313 à 731 images sur 880 (36 % à 83 % selon l'essai) tombent dans la seule tranche de 33 ms, soit deux périodes d'un écran à 60 Hz. Sans les ombres, seules 51 à 93 images (6 % à 11 %) y tombent, et les images se répartissent en deux groupes, de 17 à 23 ms et de 27 à 33 ms. La médiane de 33,3 ms vient donc d'un groupe d'images calé sur l'écran, et non du coût réel : elle ne le mesure pas. La vsync du périphérique est bien coupée (à un œil, des images à 19 ms ne sont pas rallongées à 33,3 ms), mais le mécanisme exact de ce regroupement n'est pas élucidé. Pour comparer des coûts, il faut regarder les moyennes, pas les médianes.
 
 **Gain des ombres revu.** Avec ombres : 34,2 ms (moyenne des moyennes de 7 essais). Sans ombres : 26,6 ms (3 essais, moyennes 26,25 / 26,57 / 26,89). Écart : 7,6 ms (−22 %), cohérent avec les 8,9 ms (−24 %) de la série 8. Les essais sans ombres sont venus après les essais avec ombres, sur une machine plus chaude : la dérive jouait contre le gain, qui n'en est donc pas un effet.
+
+## Jalon 4 : coût de la stéréo et gain des ombres sur la machine de Patrick (27 décembre 2026)
+
+**Machine.** Processeur Intel Core i5-2450M, Windows 10 Famille. Deux cartes graphiques : AMD Radeon HD 7400M Series (pilote 15.201.1151.1008) et Intel HD Graphics 3000 (pilote 9.17.10.4459). Le journal du programme ne dit pas laquelle a servi (`adapterIndex=-1`, choix laissé au pilote) : **carte utilisée non relevée**.
+
+**Conditions.** Mêmes réglages que la série de Martial : pièce 540 x 160 x 339 cm, 5 meubles, panneau et son, DirectX 11, tête figée par `NK_XR_SIM_POSE=0,0,0,1.6,0.78`, `NK_XR_SPECTATOR=1`, `VR20_VSYNC=0`. Différences : le panneau porte l'annonce du croisement (237 pavés au lieu de 205) ; le programme est compilé dans l'espace Nkentseu avec le clang de MSYS2 (et non avec le kit R3D 1.1.0 et le llvm-mingw de NKCode) ; **300 images mesurées par essai** (au lieu de 880 à 2880), car une image dure 10 fois plus longtemps sur cette machine. 120 images d'échauffement écartées. Essais alternés. Sorties brutes : `docs/simulateur/jalon4_stereo_patrick.txt`.
+
+### 1. Coût de la stéréo (un œil contre deux yeux, ombres coupées)
+
+| | essai 1 | essai 2 | essai 3 |
+|---|---|---|---|
+| 2 yeux, médiane (moyenne) en ms | 176,87 (177,83) | 177,12 (181,80) | 177,67 (185,07) |
+| 1 œil, médiane (moyenne) en ms | 89,24 (92,10) | 89,22 (90,52) | 89,22 (89,23) |
+| écart des médianes appariées | +87,6 | +87,9 | +88,5 |
+
+Sur cette machine, **le second œil double le temps d'image** : 89 ms à un œil, 177 ms à deux yeux (médianes), soit environ 11 et 5,6 images par seconde. Chez Martial, le second œil ajoute 15 à 18 ms à 19 ms (presque le double aussi). Découpage : l'enregistrement des commandes avant `Present` passe d'environ 8 ms (1 œil) à 12 à 15 ms (2 yeux) ; le reste est dans `Present` et `EndFrame` (environ 80 ms à un œil, 161 à 165 ms à deux yeux). Le travail se passe donc surtout dans le dessin lui-même, et il est proportionnel au nombre d'yeux.
+
+La répartition des intervalles ne s'interprète pas ici : la ligne du journal s'arrête à la tranche de 80 ms, et presque toutes les images sont plus longues.
+
+### 2. L'optimisation de la décision 6 (ombres coupées), avant et après, à deux yeux
+
+Ordre A F F A : avant (`NK_XR_SHADOW=1`), après (nouveau défaut), après, avant.
+
+| | essai 1 | essai 2 |
+|---|---|---|
+| avant (ombres), médiane (moyenne) en ms | 258,27 (272,81) | 258,33 (271,00) |
+| après (sans ombres), médiane (moyenne) en ms | 198,94 (194,92) | 202,70 (199,29) |
+
+Gain : **74,8 ms sur la moyenne** (271,9 à 197,1 ms, soit −28 %), 57 ms sur la médiane (−22 %). En images par seconde (moyennes) : 3,7 avant, 5,1 après. Martial mesurait −24 % (8,9 ms) sur sa machine : en pourcentage, le gain est du même ordre sur les deux machines ; en millisecondes, il est huit fois plus grand sur la mienne.
+
+**Dérive.** Les essais sans ombres de la partie 2 (195 et 199 ms en moyenne) sont plus lents que ceux de la partie 1 (178 à 185 ms), dans les mêmes conditions et 20 minutes plus tard : la machine ralentit en tournant, comme celle de Martial (série 9). L'ordre A F F A répartit cette dérive entre « avant » et « après ».
+
+**Limites.** 300 images par essai seulement ; une seule séance ; carte graphique utilisée inconnue ; pas de vérification à l'image (pixels) sur ma machine ; à 5 images par seconde, la machine reste loin de ce qu'un casque demande (11,1 ms à 90 Hz).
