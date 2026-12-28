@@ -90,3 +90,10 @@ Il doit afficher `89 verifications, 0 echec(s)`.
 ## À venir
 
 Mesurer au ruban les positions des postes et passer `mesure` à `oui`. Dans `main.cpp` : une touche pour déplacer un poste visé, le panneau mis à jour aussitôt, et la sauvegarde avec celle de la pièce (à voir avec Martial).
+
+## sauvegarde_meubles.h : garder et recharger l'arrangement des meubles (jalon 5)
+
+Enregistre, pour chaque meuble, son nom, la position de son centre (en mètres, 9 chiffres significatifs) et ses quarts de tour, dans un fichier texte `VERSION 1 / meuble nom x z quarts / FIN n`. Les dimensions restent dans `objets.txt`. Le chargement est tout ou rien : un fichier abîmé laisse la scène intacte et dit la ligne et la raison (voir `DECISIONS.md`, décision 7).
+
+- `EcrireMeubles` et `LireMeubles` travaillent sur du texte ; `SauverMeubles` écrit un `.tmp` puis remplace le fichier ; `ChargerMeublesFichier` lit un fichier (absent : rien d'anormal au premier lancement).
+- Test : `test_sauvegarde_meubles.cpp` (aller-retour exact, fichier, 15 fichiers cassés, fins de ligne Windows). Compiler : `clang++ -std=c++17 -Wall -Wextra -I src/interaction src/interaction/test_sauvegarde_meubles.cpp -o test_sauvegarde_meubles`, puis lancer l'exécutable dans un dossier de travail (il crée puis efface `essai_arrangement.txt`).
