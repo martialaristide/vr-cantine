@@ -92,6 +92,12 @@
 #include "panneau.h" // jalon 3 : le panneau lisible dans la scène
 #include "son.h"     // jalon 3 : le son placé (calculs purs)
 #include "annonce.h" // jalon 4 : le panneau annonce le premier croisement (inclut circuits.h et croisements.h)
+#include "sauvegarde_meubles.h"
+#if defined(_WIN32)
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#endif
 #include "NKAudio/NkAudio.h"
 
 #include <cstdlib>
@@ -313,6 +319,51 @@ int nkmain(const NkEntryState &state) {
 						 m.mesure ? "cotes mesurees" : "DIMENSIONS DE SUBSTITUTION", m.x, m.z,
 						 vr20::Libre(scene, i, m.x, m.z, m.quarts) ? "" : " [HORS DE LA PIECE OU EN COLLISION]");
 		}
+	}
+	// Jalon 5 : l'arrangement des meubles se garde et se recharge (decision 7). Dossier :
+	// VR20_SAUVEGARDE, sinon %LOCALAPPDATA%/VRCantine ; VR20_SAUVEGARDE=non : ni lecture ni ecriture.
+	static char cheminArrangement[600] = "";
+	{
+	        const char *dossierEnv = getenv("VR20_SAUVEGARDE");
+	        char dossier[500] = "";
+	        if (dossierEnv != nullptr && strcmp(dossierEnv, "non") == 0) {
+	                logger.Infof("[VR20] Arrangement : sauvegarde desactivee (VR20_SAUVEGARDE=non).\n");
+	        }
+	        else {
+	                if (dossierEnv != nullptr && *dossierEnv != '\0') {
+	                        snprintf(dossier, sizeof(dossier), "%s", dossierEnv);
+	                }
+	                else {
+	                        const char *la = getenv("LOCALAPPDATA");
+	                        const char *home = getenv("HOME");
+	                        if (la != nullptr && *la != '\0') snprintf(dossier, sizeof(dossier), "%s/VRCantine", la);
+	                        else if (home != nullptr && *home != '\0') snprintf(dossier, sizeof(dossier), "%s/.vrcantine", home);
+	                }
+	                if (dossier[0] != '\0') {
+	#if defined(_WIN32)
+	                        _mkdir(dossier);
+	#else
+	                        mkdir(dossier, 0755);
+	#endif
+	                        snprintf(cheminArrangement, sizeof(cheminArrangement), "%s/arrangement.txt", dossier);
+	                        vr20::BilanMeubles bm;
+	                        if (vr20::ChargerMeublesFichier(cheminArrangement, scene, bm)) {
+	                                logger.Infof("[VR20] Arrangement recharge : %d meuble(s) remis en place (%s)\n", bm.appliques, cheminArrangement);
+	                                for (int i = 0; i < scene.n; ++i) {
+	                                        logger.Infof("[VR20] Arrangement   %s en x=%.3f z=%.3f quarts=%d\n", scene.m[i].nom, scene.m[i].x, scene.m[i].z, scene.m[i].quarts);
+	                                }
+	                        }
+	                        else if (bm.absent) {
+	                                logger.Infof("[VR20] Arrangement : pas de sauvegarde (%s), depart de objets.txt.\n", cheminArrangement);
+	                        }
+	                        else {
+	                                logger.Warnf("[VR20] Arrangement : sauvegarde REFUSEE, ligne %d : %s. Depart de objets.txt.\n", bm.ligne, bm.raison);
+	                        }
+	                }
+	                else {
+	                        logger.Warnf("[VR20] Arrangement : aucun dossier de sauvegarde trouve (ni VR20_SAUVEGARDE, ni LOCALAPPDATA, ni HOME).\n");
+	                }
+	        }
 	}
 	// Jalon 3 : le texte du panneau (panneau.txt, dans le dossier des données).
 	static vr20::Panneau panneau; // grand tableau de pavés : pas sur la pile
@@ -1090,6 +1141,15 @@ int nkmain(const NkEntryState &state) {
 				logger.Infof("[VR20] Meuble pose : %s en x=%.2f z=%.2f m, %d quart(s) de tour\n", pose.nom, pose.x,
 							 pose.z, pose.quarts);
 				vr20::Poser(scene);
+				if (cheminArrangement[0] != '\0') {
+				        char erreurSauve[160];
+				        if (vr20::SauverMeubles(cheminArrangement, scene, erreurSauve, (int)sizeof(erreurSauve))) {
+				                logger.Infof("[VR20] Arrangement sauvegarde dans %s\n", cheminArrangement);
+				        }
+				        else {
+				                logger.Warnf("[VR20] Arrangement : sauvegarde impossible (%s)\n", erreurSauve);
+				        }
+				}
 			}
 			// Déplacement par téléportation : clic gauche sur un sol libre.
 			if (!modeContinu && selectState.changed && selectState.current && scene.saisi < 0 && !fondu.actif) {

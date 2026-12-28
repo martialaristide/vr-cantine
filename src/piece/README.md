@@ -78,3 +78,12 @@ POSITIONS ESTIMEES
 La dernière ligne reste tant qu'une position de `circuits.txt` n'est pas mesurée. Les consignes (clic droit, R, clic gauche) passent dans le texte d'aide en haut de la fenêtre, avec la phrase complète du premier croisement. `VR20_PANNEAU=consignes` remet le texte de `panneau.txt` sur le panneau. Capture : `docs/simulateur/jalon4_panneau_croisement_L.png` (tête figée face au panneau, à environ 1,56 m) ; le panneau fait 1,61 x 0,61 m, lettre de 99,4 mm.
 
 Pour compiler dans l'espace Nkentseu, copier aussi `src/interaction/circuits.h`, `croisements.h`, `annonce.h` et `src/interface/panneau.h`, `son.h` à côté du `main.cpp`.
+
+## Garder et recharger l'arrangement (jalon 5)
+
+Quand on relâche un meuble (clic droit relâché), le programme enregistre la position et le quart de tour des cinq meubles dans `arrangement.txt`. Au lancement suivant, il les remet là où ils étaient. Les dimensions restent celles de `objets.txt`. Le format et le chargement tout ou rien sont décrits dans `src/interaction/README.md` et dans `DECISIONS.md` (décision 7).
+
+- Dossier du fichier : `VR20_SAUVEGARDE` s'il est défini, sinon `%LOCALAPPDATA%\VRCantine` (hors du dépôt et hors de l'exécutable).
+- `VR20_SAUVEGARDE=non` : pas de lecture ni d'écriture.
+- Fichier absent : le programme part de `objets.txt`. Fichier refusé : il part de `objets.txt` aussi, et le journal dit la ligne et la raison. Pour revenir au rangement de départ, il suffit d'effacer `arrangement.txt`.
+- Lignes du journal : `[VR20] Arrangement ...`.

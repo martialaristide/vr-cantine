@@ -98,3 +98,11 @@ Aristide a essayé le panneau dans le simulateur.
 **La raison.** Un fichier texte avec un numéro de version se relit des années plus tard, se vérifie à l'œil et se corrige à la main ; le compte de la ligne `FIN` détecte un fichier coupé ; et refuser en bloc garantit qu'on ne charge jamais une pièce à moitié sauvegardée. L'écriture passe par un fichier `.tmp` puis un remplacement : une sauvegarde interrompue ne détruit pas l'ancienne.
 
 **Ce que cette décision ne règle pas.** Le dossier où le fichier est rangé et le moment de la sauvegarde sont fixés avec le branchement dans `main.cpp` (voir l'ajout à cette décision). Les circuits sont sauvegardés par Patrick dans `sauvegarde.h`, dans un fichier à part : les deux sauvegardes ne se touchent pas.
+
+## Ajout du 28 décembre à la décision 7 : où va le fichier et quand on l'écrit
+
+**Où.** Dans un dossier de données de l'utilisateur (`%LOCALAPPDATA%\VRCantine` sous Windows), ou dans le dossier donné par `VR20_SAUVEGARDE`. L'autre choix était de le mettre à côté de l'exécutable ou du dépôt. On l'écarte : une reconstruction du programme ou un `git clean` l'effacerait, et un `git add` pourrait le pousser par erreur.
+
+**Quand.** À chaque meuble relâché, pas à chaque quart de tour ni à la fermeture : un meuble tenu en main n'est pas posé, et une fermeture brutale ne doit pas perdre l'arrangement. Le fichier est remplacé en entier à chaque fois (`.tmp` puis remplacement).
+
+**Ce qui a été essayé.** Sur la machine de Martial, avec la souris : dix meubles posés, dix sauvegardes, les cinq positions du fichier égales à celles du journal ; relance : les cinq positions reviennent ; fichier coupé (sans `FIN`) : refusé avec sa ligne, départ de `objets.txt` ; fichier absent : départ de `objets.txt` ; un fichier fait à la main avec la table de restaurant tournée : le quart de tour revient. **Non essayé :** un quart de tour fait à la souris puis rechargé, le casque réel, une autre machine que celle de Martial.
