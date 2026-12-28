@@ -71,6 +71,22 @@ clang++ -std=c++17 -Wall -Wextra test_annonce.cpp -o test_annonce && ./test_anno
 
 Il doit afficher `47 verifications, 0 echec(s)`.
 
+## Déplacer un poste, recalculer, sauvegarder (`sauvegarde.h`, jalon 5)
+
+- `DeplacerPoste` change la position d'un poste. Un poste qui est dans les deux circuits (le comptoir) bouge des deux côtés : sinon `LireCircuits` refuserait la sauvegarde. Une position hors de la pièce est refusée et rien ne bouge. Un poste déplacé dans le simulateur reste `mesure = non`.
+- `Recalculer` refait la recherche des croisements et le texte du panneau après un déplacement.
+- `EcrireCircuits` écrit les circuits au format de `circuits.txt` ; `LireCircuits` relit les mêmes postes (nom, position, `? ?`, mesure). `SauverCircuits` écrit d'abord un `.tmp`, puis le met à la place du fichier : l'ancien n'est pas perdu si l'écriture échoue. On sauvegarde dans un autre fichier (`circuits_sauve.txt`) : `circuits.txt` garde ses commentaires.
+
+Exemple vérifié par le test : la plonge passe de (215, -30) à (0, 60), et le trajet de la vaisselle coupe deux trajets des aliments. Le panneau passe de `CROISEMENT 1/1` à `CROISEMENT 1/3` / `CROISEMENT FRANC`. Quand la plonge revient, on retrouve l'annonce de départ. Ces positions sont des cas d'essai, pas des cotes.
+
+`test_sauvegarde.cpp` vérifie aussi un aller-retour écriture puis relecture après chaque déplacement, un poste sans position, un texte trop petit, et l'écriture d'un vrai fichier, y compris par-dessus un ancien :
+
+```bash
+clang++ -std=c++17 -Wall -Wextra test_sauvegarde.cpp -o test_sauvegarde && ./test_sauvegarde
+```
+
+Il doit afficher `89 verifications, 0 echec(s)`.
+
 ## À venir
 
-Mesurer au ruban les positions des postes et passer `mesure` à `oui`, puis tracer les deux circuits et leurs croisements dans la pièce.
+Mesurer au ruban les positions des postes et passer `mesure` à `oui`. Dans `main.cpp` : une touche pour déplacer un poste visé, le panneau mis à jour aussitôt, et la sauvegarde avec celle de la pièce (à voir avec Martial).

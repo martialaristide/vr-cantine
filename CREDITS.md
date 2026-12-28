@@ -24,3 +24,4 @@
 - Jalon 4 : réglages de mesure ajoutés à src/piece/main.cpp, séries de mesure et analyse des résultats écrits avec l'aide de Claude (Anthropic) ; les mesures ont été lancées et collées par Martial sur sa machine.
 
 - Jalon 4 (27 décembre 2026) : l'annonce du premier croisement sur le panneau (`src/interaction/annonce.h`, `test_annonce.cpp`), son branchement dans `src/piece/main.cpp`, le lancement des mesures sur la machine de Patrick, la relecture de la décision 6 et la mise en forme du journal de Patrick (semaine 4) ont été faits avec l'aide de Claude (Anthropic). Les valeurs sont celles que le programme a écrites sur la machine de Patrick.
+- Jalon 5 (28 décembre 2026) : le déplacement d'un poste, le recalcul des croisements et la sauvegarde des circuits (`src/interaction/sauvegarde.h`, `test_sauvegarde.cpp`) ont été écrits avec l'aide de Claude (Anthropic) ; les tests ont été lancés sur la machine de Patrick.
