@@ -2,6 +2,20 @@
 
 **Au 12 décembre 2026 : vingt-deux cotes valides**, prises au mètre ruban (tableau ci-dessous). Les 12 lectures du 4 décembre restent plus bas comme essais écartés, avec la raison : elles ne servent à construire aucune pièce.
 
+## En bref : avant et après (jalon 4)
+
+Chiffres repris des sections « Jalon 4 » plus bas, avec leurs conditions et leurs limites. Les millisecondes de deux machines ne se comparent pas : celle de Patrick est beaucoup plus lente que la mienne.
+
+| Mesure (simulateur NKXR, DirectX 11, Release, 2 yeux) | Machine | Avant | Après | Écart |
+| --- | --- | --- | --- | --- |
+| Ombres coupées par défaut, moyenne | Martial | 36,8 ms (environ 27 images/s) | 27,9 ms (environ 36 images/s) | −8,9 ms (−24 %) |
+| Ombres coupées par défaut, médiane | Martial | 34,61 et 36,54 ms | 29,03 et 29,28 ms | −6,4 ms (−18 %) |
+| Ombres coupées par défaut, moyenne | Patrick | 271,9 ms (3,7 images/s) | 197,1 ms (5,1 images/s) | −74,8 ms (−28 %) |
+| Coût du second œil, médianes appariées | Martial | 1 œil : 18,97 à 19,90 ms | 2 yeux : 33,77 à 37,61 ms | +14,8 à +18,0 ms |
+| Coût du second œil, médianes | Patrick | 1 œil : 89 ms | 2 yeux : 177 ms | environ ×2 |
+
+Limites : les mesures dérivent vers le haut quand la machine chauffe (série 9 et partie « Dérive » de chaque section), les images se calent sur 33,3 ms avec la vsync, et aucun casque réel n'a été essayé.
+
 ## Cotes valides
 
 Les mesures ont été prises par Martial. Un camarade de classe, qui était servi à la cantine ce jour-là, a tenu le mètre ruban pour certaines d'entre elles. Le tableau ne dit pas laquelle : la colonne « Par qui » nomme celui qui a lu et noté la valeur.
